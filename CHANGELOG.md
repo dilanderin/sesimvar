@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-29
+- **12 everyday Turkish foods as ready-made pictures, with Ahmet's voice** (Günlük): **Kahvaltı, Peynir, Zeytin, Yumurta, Simit, Çorba, Makarna, Pilav, Tavuk, Köfte, Patates, Domates.** So "what do you want to eat?" can be answered with a picture.
+- After **Acıktım**, suggestions now also offer *kahvaltı, çorba, makarna* when they are on the board.
+
 ## 2026-11-27
 - **12 more ready-made pictures, with Ahmet's voice:**
   - Feelings: **Heyecanlı, Utandım, Şaşırdım, Komik, Sakin, Yalnız** (Duygu, which had only Mutlu on the board).
