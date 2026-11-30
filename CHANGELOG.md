@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-11-30
+- **Ready-made pictures are easier to find.** In Ayarlar → Kelime ekle, choose a category and its ready-made pictures appear underneath as a grid of large tiles, with a count (for example *Hazır resimler · Günlük (25)*). Tap one and the word is filled in. Before, all 100+ pictures were in one long row that had to be scrolled sideways. Words already on the board are left out, as before.
+
 ## 2026-11-29
 - **12 everyday Turkish foods as ready-made pictures, with Ahmet's voice** (Günlük): **Kahvaltı, Peynir, Zeytin, Yumurta, Simit, Çorba, Makarna, Pilav, Tavuk, Köfte, Patates, Domates.** So "what do you want to eat?" can be answered with a picture.
 - After **Acıktım**, suggestions now also offer *kahvaltı, çorba, makarna* when they are on the board.

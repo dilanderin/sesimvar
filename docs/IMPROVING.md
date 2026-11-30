@@ -27,7 +27,7 @@ Sesim Var is someone's voice. Every change has to make it better for the person 
 - [x] **Accidental-tap protection** (repeat-tap guard done; "hold to select" still to do) in Ayarlar: ignore repeat taps within N ms, and optionally "hold to select" for unsteady hands.
 - [x] **Speech speed** (pitch still to do) in Ses ve papağan.
 - [x] **Word forms** (Turkish suffixes, in `src/lib/forms.ts`; add forms for new built-in words there): long-press a card to choose suya, suyu, suda… Keep a single tap working exactly as now.
-- [x] **Library browser** in Kelime ekle: show the ready-made pictures by category, not only by typing.
+- [x] **Library browser** in Kelime ekle: show the ready-made pictures by category, not only by typing. 2026-11-30: with 100+ pictures the single scrolling row was hard to use; now the chosen category's pictures show as a grid under the category chips, with a count.
 - [x] **Second page per category** (2026-11-23): places 12–23, reached by **scrolling down** the board (snaps a page at a time) or tapping the chosen category again; dots on its button show the page. On by default (owner's choice). A category always opens on page 1 and only scrolls when page 2 has a visible word; with one page the board is pixel-identical to before.
 - [x] **İlk haline döndür** in Ayarlar → Yedek, with a confirmation and an undo (the previous board is kept in localStorage `sesimvar:before-reset`; photos and recordings stay in IndexedDB).
 - [ ] **The same young male voice for words the family types**: today they fall back to the device voice (female Yelda on iPad). Options: run Piper (open-source, `tr_TR-dfki-medium`, male) in the browser via onnxruntime-web, downloaded once and cached; or record those words here on request and ship them.

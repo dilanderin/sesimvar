@@ -617,40 +617,6 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
           ))}
         </div>
       )}
-      {mode === 'piktogram' && !label.trim() && LIBRARY.length > 0 && (
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-          <span style={fieldLabel}>Hazır resimler</span>
-          <div className="kb-noscrollbar" style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2 }}>
-            {LIBRARY.filter((item) => !words.some((w) => w.label === item.label))
-              // The chosen category's pictures come first.
-              .sort((a, b) => Number(b.category === category) - Number(a.category === category))
-              .map((item) => (
-              <button
-                key={item.src}
-                type="button"
-                onClick={() => setLabel(item.label)}
-                style={{
-                  ...btn,
-                  flex: 'none',
-                  display: 'flex',
-                  alignItems: 'center',
-                  gap: 6,
-                  padding: '6px 12px 6px 6px',
-                  minHeight: 44,
-                  borderRadius: 14,
-                  background: C.soft,
-                  fontSize: 15,
-                  fontWeight: 600,
-                  color: C.text,
-                }}
-              >
-                <img src={item.src} alt="" style={{ width: 32, height: 32, objectFit: 'contain' }} />
-                {item.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
       <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
         <span style={fieldLabel}>Kategori</span>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 7 }}>
@@ -659,6 +625,52 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
           ))}
         </div>
       </div>
+      {mode === 'piktogram' && !label.trim() && (() => {
+        // The chosen category's ready-made pictures, as a grid: pick the category, then the picture.
+        const ready = LIBRARY.filter((item) => item.category === category && !words.some((w) => w.label === item.label));
+        return (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <span style={fieldLabel}>
+              Hazır resimler · {catName}
+              {ready.length > 0 && <span style={{ fontWeight: 500 }}> ({ready.length})</span>}
+            </span>
+            {ready.length === 0 ? (
+              <span style={{ fontSize: 14, fontWeight: 500, color: C.muted }}>
+                {catName} için hazır resim kalmadı; başka bir kategori seçin ya da kelimeyi yazın.
+              </span>
+            ) : (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: 6 }}>
+                {ready.map((item) => (
+                  <button
+                    key={item.src}
+                    type="button"
+                    onClick={() => setLabel(item.label)}
+                    style={{
+                      ...btn,
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: 4,
+                      padding: '8px 4px 7px',
+                      minHeight: 84,
+                      borderRadius: 16,
+                      background: C.soft,
+                      fontSize: 13,
+                      fontWeight: 600,
+                      color: C.text,
+                      minWidth: 0,
+                    }}
+                  >
+                    <img src={item.src} alt="" loading="lazy" style={{ width: 44, height: 44, objectFit: 'contain' }} />
+                    <span style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })()}
       <Recorder people={people} by={by} setBy={setBy} take={rec.take} rec={rec} />
       {full && cleanLabel && (
         <div style={{ fontSize: 14, color: '#B3261E', fontWeight: 500 }}>
