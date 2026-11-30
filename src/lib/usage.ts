@@ -1,4 +1,5 @@
 import type { DeviceKind, UsageDay, UsageReport } from './usage-report';
+import { SITE, isNativeApp } from './native';
 
 /** Anonymous usage counts (Ayarlar → Yedek → Kullanım sayısını paylaş).
  *  Counted on the device, also offline; sent when there is internet.
@@ -6,7 +7,7 @@ import type { DeviceKind, UsageDay, UsageReport } from './usage-report';
 
 const DEVICE_KEY = 'sesimvar:device';
 const DAYS_KEY = 'sesimvar:usage';
-const ENDPOINT = 'api/usage';
+const ENDPOINT = isNativeApp() ? `${SITE}/api/usage` : 'api/usage';
 const KEEP_DAYS = 120;
 
 declare const __APP_VERSION__: string;
@@ -60,6 +61,7 @@ function deviceKind(): DeviceKind {
 }
 
 function installed(): boolean {
+  if (isNativeApp()) return true;
   return (
     matchMedia('(display-mode: fullscreen)').matches ||
     matchMedia('(display-mode: standalone)').matches ||

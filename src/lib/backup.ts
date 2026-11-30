@@ -1,4 +1,5 @@
 import type { Word } from './data';
+import { isNativeApp } from './native';
 import { getBlob, getState, replaceState, saveBlob, upgradeState, type AppState } from './store';
 
 /** A backup is one JSON file: the board and settings, plus every recording,
@@ -58,6 +59,7 @@ export async function createBackup(): Promise<{ file: File; missing: number }> {
 /** Hand the backup file to the user: the share sheet on iPad (Save to Files,
  *  iCloud Drive, AirDrop…), otherwise a normal download. */
 export async function saveBackupFile(file: File): Promise<'shared' | 'downloaded' | 'cancelled'> {
+  if (isNativeApp()) return shareFromApp(file);
   if (navigator.canShare?.({ files: [file] })) {
     try {
       await navigator.share({ files: [file], title: 'Sesim Var yedeği' });
@@ -100,4 +102,24 @@ export async function restoreBackup(b: BackupFile) {
     await saveBlob(key, base64ToBlob(data, type));
   }
   replaceState(upgradeState(b.state));
+}
+
+/** In the App Store app a file cannot be "downloaded": write it to the app's
+ *  cache and open the iOS share sheet (Dosyalar, iCloud Drive, AirDrop…). */
+async function shareFromApp(file: File): Promise<'shared' | 'cancelled'> {
+  const [{ Filesystem, Directory }, { Share }] = await Promise.all([import('@capacitor/filesystem'), import('@capacitor/share')]);
+  const data = await new Promise<string>((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(String(r.result).split(',')[1] ?? '');
+    r.onerror = () => reject(r.error);
+    r.readAsDataURL(file);
+  });
+  const { uri } = await Filesystem.writeFile({ path: file.name, data, directory: Directory.Cache });
+  try {
+    await Share.share({ title: 'Sesim Var yedeği', files: [uri] });
+    return 'shared';
+  } catch (e) {
+    if (/cancel/i.test(String((e as Error)?.message ?? e))) return 'cancelled';
+    throw e;
+  }
 }

@@ -23,7 +23,25 @@ const UPSERT = `INSERT INTO usage (device, day, taps, sentences, sends, kind, in
     sends = MAX(sends, excluded.sends),
     kind = excluded.kind, installed = excluded.installed, version = excluded.version, received = excluded.received`;
 
-export async function onRequestPost({ request, env }: Ctx): Promise<Response> {
+// The App Store app sends from capacitor://localhost.
+const CORS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+  'Access-Control-Max-Age': '86400',
+};
+
+export async function onRequestOptions(): Promise<Response> {
+  return new Response(null, { status: 204, headers: CORS });
+}
+
+export async function onRequestPost(ctx: Ctx): Promise<Response> {
+  const res = await handle(ctx);
+  for (const [k, v] of Object.entries(CORS)) res.headers.set(k, v);
+  return res;
+}
+
+async function handle({ request, env }: Ctx): Promise<Response> {
   if (!env.DB) return new Response('not configured', { status: 503 });
   const text = await request.text();
   if (text.length > 20_000) return new Response('too large', { status: 413 });
