@@ -9,7 +9,7 @@ The App Store version is the same app inside a native iOS shell (Capacitor 8). E
 - `ios/App/App/AppDelegate.swift`: audio session `.playback` (speaks even with the silent switch on), mixes with music.
 - `Info.plist`: Turkish texts for microphone, camera and photos; status bar hidden (it covered the Ayarlar gear); `ITSAppUsesNonExemptEncryption = NO`.
 - App icon and launch screen from `public/icon.svg`.
-- Privacy policy: https://sesimvar.d3asoft.com/gizlilik.html (`public/gizlilik.html`).
+- Privacy policy: https://sesimvar.d3asoft.com/gizlilik (`public/gizlilik.html`).
 - Screenshots in the sizes App Store Connect asks for: `docs/app-store/screenshots/` (iPhone 6.9" 1320×2868, iPad 13" 2048×2732 and 2732×2048), made by `scripts/app-store-screenshots.cjs`.
 - `.github/workflows/ios-testflight.yml`: builds and uploads to TestFlight on GitHub's Mac runners, so no Mac is needed.
 
@@ -36,7 +36,7 @@ With a Mac instead: `npm install && npm run ios && npm run ios:open`, then in Xc
 - **Price:** Free (required anyway: some pictograms are ARASAAC, CC BY-NC-SA)
 - **Age rating:** 4+
 - **Keywords:** konuşma,iletişim,AAC,resim,piktogram,otizm,afazi,engelli,konuşamayan,tahta,ses,kelime
-- **Privacy policy URL:** https://sesimvar.d3asoft.com/gizlilik.html
+- **Privacy policy URL:** https://sesimvar.d3asoft.com/gizlilik
 - **Support URL:** needs a page with a way to contact you (to be decided by the owner).
 
 **Description:**

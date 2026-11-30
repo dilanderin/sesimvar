@@ -2,7 +2,7 @@
 
 ## 2026-11-30 (App Store)
 - **An App Store version is ready to be built.** The same Sesim Var, as an iPhone and iPad app with every picture and voice inside it, so it works without internet. It speaks even when the iPad is on silent. Yedekle opens the iOS share sheet (Dosyalar, iCloud Drive, AirDrop). The status bar is hidden so it no longer covers the Ayarlar gear.
-- Privacy policy page: https://sesimvar.d3asoft.com/gizlilik.html
+- Privacy policy page: https://sesimvar.d3asoft.com/gizlilik
 - What is still needed from the family (Apple account, then one button on GitHub) is in docs/app-store.md.
 
 ## 2026-11-30
