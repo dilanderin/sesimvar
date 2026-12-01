@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-01
+- **Keep favourite sentences.** In Son cümleler (the clock button in the balloon), each sentence now has a **star**. A starred sentence stays at the top under **Kayıtlı** and is said again with one tap, for things said often like *Tuvalete gitmek istiyorum* or *Su istiyorum*. Recent sentences still come and go; **Temizle** clears only those, starred ones stay. Tap the star again to remove one. They are kept in backups too.
+
 ## 2026-11-30 (App Store)
 - **An App Store version is ready to be built.** The same Sesim Var, as an iPhone and iPad app with every picture and voice inside it, so it works without internet. It speaks even when the iPad is on silent. Yedekle opens the iOS share sheet (Dosyalar, iCloud Drive, AirDrop). The status bar is hidden so it no longer covers the Ayarlar gear.
 - Privacy policy page: https://sesimvar.d3asoft.com/gizlilik

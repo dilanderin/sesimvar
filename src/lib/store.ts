@@ -48,6 +48,8 @@ export interface AppState {
   words: Word[];
   /** Recently read or sent sentences (word ids), newest first. */
   history: string[][];
+  /** Sentences kept with the star in Son cümleler, newest first. They stay until unstarred. */
+  favorites?: string[][];
   settings: Settings;
   /** One-time changes already applied to this board (see MIGRATIONS). */
   migrations?: string[];
@@ -450,6 +452,20 @@ export function rememberSentence(ids: string[]) {
   });
 }
 
+export const FAVORITES_LIMIT = 24;
+
+/** Star or unstar a sentence (keys like "id" or "id::form"). */
+export function toggleFavorite(keys: string[]) {
+  if (!keys.length) return;
+  const k = keys.join('|');
+  setState((s) => {
+    const favs = s.favorites ?? [];
+    const has = favs.some((f) => f.join('|') === k);
+    return { ...s, favorites: has ? favs.filter((f) => f.join('|') !== k) : [keys, ...favs].slice(0, FAVORITES_LIMIT) };
+  });
+}
+
+/** Clears the recent sentences; starred ones stay. */
 export function clearHistory() {
   setState((s) => ({ ...s, history: [] }));
 }

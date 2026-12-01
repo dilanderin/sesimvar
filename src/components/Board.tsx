@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
-import { Check, ChevronDown, ChevronUp, History, Settings as SettingsIcon, X } from 'lucide-react';
+import { Check, ChevronDown, ChevronUp, History, Settings as SettingsIcon, Star, X } from 'lucide-react';
 import { CATEGORIES, CATEGORY_BY_ID, SLOTS_PER_CATEGORY, type Category, type CategoryId, type Word } from '../lib/data';
 import { DECOR } from '../lib/decor';
 import { preloadClips, saySentence, sayWord, stopSpeaking, unlockAudio } from '../lib/speech';
 import { formBefore, wordForms } from '../lib/forms';
 import { isValidAddress, openMessages, sentenceText, smsUrl } from '../lib/messages';
-import { clearHistory, rememberSentence, useAppState } from '../lib/store';
+import { clearHistory, rememberSentence, toggleFavorite, useAppState } from '../lib/store';
 import { countSend, countSentence, countTap } from '../lib/usage';
 import { suggestNext } from '../lib/predict';
 import { tones, type Theme, type Tones } from '../lib/theme';
@@ -64,7 +64,7 @@ const IDLE_BEFORE_CHEEKY_MS = 25_000;
 const SETTINGS_HOLD_MS = 2_000;
 
 export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings: () => void }) {
-  const { words, settings, history, next: learnedNext } = useAppState();
+  const { words, settings, history, favorites, next: learnedNext } = useAppState();
   const { orientation, scale, phone, w: stageW, h: stageH } = useStage();
   const portrait = orientation === 'portrait';
   const motion = settings.motion;
@@ -319,19 +319,25 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
   }, [later, motion, readingIdx, settings.voiceURI, showPose, stopReading]);
 
   // ------------------------------------------------- Son cümleler (history)
-  const recent = useMemo(
-    () =>
-      (history ?? [])
-        .map((keys) =>
-          keys.flatMap((key): Said[] => {
-            const [id, form] = key.split('::');
-            const word = words.find((w) => w.id === id);
-            return word ? [{ word, form: form || undefined }] : [];
-          }),
-        )
-        .filter((ws) => ws.length > 0),
-    [history, words],
-  );
+  // Starred sentences first (they stay), then the recent ones not starred.
+  const { starred, recent } = useMemo(() => {
+    const toSaid = (keys: string[]) => ({
+      keys,
+      ws: keys.flatMap((key): Said[] => {
+        const [id, form] = key.split('::');
+        const word = words.find((w) => w.id === id);
+        return word ? [{ word, form: form || undefined }] : [];
+      }),
+    });
+    const favKeys = new Set((favorites ?? []).map((k) => k.join('|')));
+    return {
+      starred: (favorites ?? []).map(toSaid).filter((x) => x.ws.length > 0),
+      recent: (history ?? [])
+        .filter((k) => !favKeys.has(k.join('|')))
+        .map(toSaid)
+        .filter((x) => x.ws.length > 0),
+    };
+  }, [history, favorites, words]);
 
   /** Put a recent sentence back in the balloon and read it. */
   const replay = useCallback(
@@ -716,6 +722,72 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
     </div>
   );
 
+  /** One sentence in Son cümleler: tap to say it again; the star keeps it. */
+  const sentenceRow = (keys: string[], ws: Said[], isStarred: boolean) => {
+    const text = ws.map((x) => x.form ?? x.word.say).join(' ');
+    return (
+      <div key={(isStarred ? '★' : '') + keys.join('|')} style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+        <button
+          type="button"
+          className="kb-press-small"
+          aria-label={`Tekrar söyle: ${text}`}
+          onClick={() => replay(ws)}
+          style={{
+            flex: 1,
+            minWidth: 0,
+            margin: 0,
+            border: 0,
+            cursor: 'pointer',
+            fontFamily: 'inherit',
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            gap: 8,
+            minHeight: 64,
+            padding: '8px 12px',
+            borderRadius: 22,
+            background: theme.mode === 'day' ? theme.surfaceInset : theme.roundBtn,
+            textAlign: 'left',
+          }}
+        >
+          {ws.map(({ word: w, form }, j) => {
+            const t = tonesForWord(w);
+            return (
+              <span key={j} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 48, padding: '0 14px 0 6px', borderRadius: 18, background: t.pill, flex: 'none' }}>
+                <span style={{ width: 38, height: 38, borderRadius: '50%', background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                  <WordPicture picture={w.picture} label={w.label} size={32} color={t.base} />
+                </span>
+                <span style={{ fontSize: 20, fontWeight: 600, color: theme.text, whiteSpace: 'nowrap' }}>{j === 0 ? upperFirstTr(form ?? w.say) : (form ?? w.say)}</span>
+              </span>
+            );
+          })}
+        </button>
+        <button
+          type="button"
+          aria-pressed={isStarred}
+          aria-label={isStarred ? `Kayıttan çıkar: ${text}` : `Kaydet: ${text}`}
+          onClick={() => toggleFavorite(keys)}
+          style={{
+            flex: 'none',
+            width: 52,
+            height: 52,
+            margin: 0,
+            border: 0,
+            borderRadius: '50%',
+            cursor: 'pointer',
+            background: isStarred ? '#FFE4A3' : 'transparent',
+            color: isStarred ? '#B7791F' : theme.muted,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
+          <Star size={26} strokeWidth={2.4} fill={isStarred ? '#F5B82E' : 'none'} aria-hidden="true" />
+        </button>
+      </div>
+    );
+  };
+
   // The board area scrolls a page at a time; each page fills it exactly, so the
   // first page looks just as it always has.
   const boardStyle: CSSProperties = {
@@ -942,50 +1014,21 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
               </RoundIconButton>
             </div>
             <div className="kb-noscrollbar" style={{ overflowY: 'auto', display: 'flex', flexDirection: 'column', gap: 10 }}>
-              {recent.length === 0 && (
+              {recent.length === 0 && starred.length === 0 && (
                 <p style={{ margin: '8px 6px 4px', fontSize: 18, fontWeight: 500, color: theme.muted, lineHeight: 1.4 }}>
-                  Henüz cümle yok. Oku ya da Gönder’e basınca cümleler burada görünür; bir dokunuşla tekrar söylenir.
+                  Henüz cümle yok. Oku ya da Gönder’e basınca cümleler burada görünür; bir dokunuşla tekrar söylenir. Yıldızlanan cümleler hep kalır.
                 </p>
               )}
-              {recent.map((ws, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  className="kb-press-small"
-                  aria-label={`Tekrar söyle: ${ws.map((x) => x.form ?? x.word.say).join(' ')}`}
-                  onClick={() => replay(ws)}
-                  style={{
-                    margin: 0,
-                    border: 0,
-                    cursor: 'pointer',
-                    fontFamily: 'inherit',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    gap: 8,
-                    minHeight: 64,
-                    padding: '8px 12px',
-                    borderRadius: 22,
-                    background: theme.mode === 'day' ? theme.surfaceInset : theme.roundBtn,
-                    textAlign: 'left',
-                  }}
-                >
-                  {ws.map(({ word: w, form }, j) => {
-                    const t = tonesForWord(w);
-                    return (
-                      <span
-                        key={j}
-                        style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 48, padding: '0 14px 0 6px', borderRadius: 18, background: t.pill, flex: 'none' }}
-                      >
-                        <span style={{ width: 38, height: 38, borderRadius: '50%', background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                          <WordPicture picture={w.picture} label={w.label} size={32} color={t.base} />
-                        </span>
-                        <span style={{ fontSize: 20, fontWeight: 600, color: theme.text, whiteSpace: 'nowrap' }}>{j === 0 ? upperFirstTr(form ?? w.say) : (form ?? w.say)}</span>
-                      </span>
-                    );
-                  })}
-                </button>
-              ))}
+              {starred.length > 0 && (
+                <span style={{ padding: '2px 8px 0', fontSize: 15, fontWeight: 700, color: theme.muted, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <Star size={16} strokeWidth={2.6} fill={theme.muted} aria-hidden="true" /> Kayıtlı
+                </span>
+              )}
+              {starred.map((x) => sentenceRow(x.keys, x.ws, true))}
+              {starred.length > 0 && recent.length > 0 && (
+                <span style={{ padding: '6px 8px 0', fontSize: 15, fontWeight: 700, color: theme.muted }}>Son</span>
+              )}
+              {recent.map((x) => sentenceRow(x.keys, x.ws, false))}
             </div>
           </div>
         </>
