@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-02
+- **12 more ready-made pictures, with Ahmet's voice:**
+  - Drinks and snacks (Günlük): **Ayran, Meyve suyu, Kek, Bisküvi, Cips**.
+  - Things to do: **Yürüyüş, Resim yap, Şarkı söyle, Yüzme, Dans** (Eylem) and **Bisiklet, Top** (Eşyalar).
+- After **Susadım**, suggestions also offer *ayran* and *meyve suyu* when they are on the board.
+
 ## 2026-12-01
 - **Keep favourite sentences.** In Son cümleler (the clock button in the balloon), each sentence now has a **star**. A starred sentence stays at the top under **Kayıtlı** and is said again with one tap, for things said often like *Tuvalete gitmek istiyorum* or *Su istiyorum*. Recent sentences still come and go; **Temizle** clears only those, starred ones stay. Tap the star again to remove one. They are kept in backups too.
 

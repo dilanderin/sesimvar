@@ -51,7 +51,7 @@ const AFTER_WORD: Record<string, string[]> = {
   ben: ['acıktım', 'susadım', 'yoruldum', 'üşüdüm', 'istiyorum', 'bilmiyorum'],
   acıyor: ['ilaç', 'doktor', 'çok'],
   acıktım: ['yemek', 'ekmek', 'meyve', 'kahvaltı', 'çorba', 'makarna'],
-  susadım: ['su', 'çay', 'süt'],
+  susadım: ['su', 'çay', 'süt', 'ayran', 'meyve suyu'],
   yoruldum: ['uyku', 'otur', 'eve', 'oda'],
   üşüdüm: ['battaniye', 'sıcak', 'çay'],
   hasta: ['doktor', 'ilaç', 'eve'],
