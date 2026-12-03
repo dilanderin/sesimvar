@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-03
+- **12 more ready-made pictures, with Ahmet's voice:**
+  - Getting around (Eşyalar): **Otobüs, Uçak, Tren**.
+  - People (Kişiler): **Öğretmen, Hemşire, Komşu, Bebek, Kardeş**, with forms when held (*kardeşim, kardeşime, öğretmenim…*).
+  - Looking after myself: **Tıraş, Saç tara, Tırnak kes** (Günlük) and **Havlu** (Eşyalar).
+
 ## 2026-12-02
 - **12 more ready-made pictures, with Ahmet's voice:**
   - Drinks and snacks (Günlük): **Ayran, Meyve suyu, Kek, Bisküvi, Cips**.

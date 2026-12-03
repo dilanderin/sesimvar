@@ -91,6 +91,11 @@ const SAY_FORMS: Record<string, string[]> = {
   boğaz: ['boğazım', 'boğazıma', 'boğazımda'],
   sırt: ['sırtım', 'sırtıma', 'sırtımda'],
   ayak: ['ayağım', 'ayaklarım', 'ayağıma', 'ayağımda'],
+  // People from Hazır resimler.
+  kardeş: ['kardeşim', 'kardeşime', 'kardeşimi', 'kardeşimle'],
+  öğretmen: ['öğretmenim', 'öğretmenime', 'öğretmenimi', 'öğretmenimle'],
+  komşu: ['komşumuz', 'komşuya', 'komşuyu', 'komşuyla'],
+  bebek: ['bebeği', 'bebeğe', 'bebekle'],
 };
 
 
