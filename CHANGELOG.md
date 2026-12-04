@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-04
+- **22 more ready-made pictures, with Ahmet's voice:**
+  - Animals: **Kedi, Köpek, Kuş, Balık, At, İnek** (in Eşyalar; choose another category when adding if you like).
+  - Special days and outings: **Doğum günü, Bayram** (Temel), **Hediye** (Eşyalar), **Tatil, Deniz, Piknik** (Yerler).
+  - Colours (Temel): **Kırmızı, Mavi, Yeşil, Sarı, Turuncu, Mor, Pembe, Siyah, Beyaz, Kahverengi.**
+
 ## 2026-12-03
 - **12 more ready-made pictures, with Ahmet's voice:**
   - Getting around (Eşyalar): **Otobüs, Uçak, Tren**.
