@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-05
+- **22 more ready-made pictures, with Ahmet's voice:**
+  - Everyday things (Eşyalar): **Kalem, Defter, Çanta, Makas, Saat, Anahtar, Şemsiye, Gözlük**.
+  - Instruments (Eşyalar): **Davul, Gitar, Piyano, Bağlama**.
+  - Numbers (Temel): **Bir, İki, Üç, Dört, Beş, Altı, Yedi, Sekiz, Dokuz, On**, each with the digit and the same number of dots, so they can be counted without reading.
+
 ## 2026-12-04
 - **22 more ready-made pictures, with Ahmet's voice:**
   - Animals: **Kedi, Köpek, Kuş, Balık, At, İnek** (in Eşyalar; choose another category when adding if you like).
