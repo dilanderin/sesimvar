@@ -18,7 +18,7 @@ import {
   X,
   RotateCcw,
 } from 'lucide-react';
-import { CATEGORIES, CATEGORY_BY_ID, LIBRARY, MAX_SLOTS_PER_CATEGORY, SLOTS_PER_CATEGORY, defaultSay, freeSlot, newWordId, searchLibrary, type CategoryId, type LibraryItem, type Picture, type Word } from '../lib/data';
+import { CATEGORIES, CATEGORY_BY_ID, LIBRARY, THEMES, MAX_SLOTS_PER_CATEGORY, SLOTS_PER_CATEGORY, defaultSay, freeSlot, newWordId, searchLibrary, type CategoryId, type LibraryItem, type Picture, type Word } from '../lib/data';
 import { BackupError, createBackup, parseBackup, restoreBackup, saveBackupFile, summarize } from '../lib/backup';
 import { mix } from '../lib/color';
 import { isValidAddress, openMessages, smsUrl } from '../lib/messages';
@@ -351,6 +351,17 @@ function Recorder({
 
 // ------------------------------------------------------------ add a word
 
+/** Ready-made pictures in their themes (Hayvanlar, Renkler…), in THEMES order; the rest last. */
+function groupByTheme(items: LibraryItem[]): [string, LibraryItem[]][] {
+  const order = new Map(THEMES.map((t, i) => [t.name, i]));
+  const groups = new Map<string, LibraryItem[]>();
+  for (const item of items) {
+    const key = item.theme ?? 'Diğer';
+    groups.set(key, [...(groups.get(key) ?? []), item]);
+  }
+  return [...groups.entries()].sort((a, b) => (order.get(a[0]) ?? 99) - (order.get(b[0]) ?? 99));
+}
+
 type PicMode = 'piktogram' | 'foto' | 'yazi';
 
 function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
@@ -639,8 +650,12 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
                 {catName} için hazır resim kalmadı; başka bir kategori seçin ya da kelimeyi yazın.
               </span>
             ) : (
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: 6 }}>
-                {ready.map((item) => (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+                {groupByTheme(ready).map(([theme, items], _i, groups) => (
+                  <div key={theme} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+                    {groups.length > 1 && <span style={{ fontSize: 13, fontWeight: 700, color: C.muted, padding: '2px 2px 0' }}>{theme}</span>}
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: 6 }}>
+                {items.map((item) => (
                   <button
                     key={item.src}
                     type="button"
@@ -665,6 +680,9 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
                     <img src={item.src} alt="" loading="lazy" style={{ width: 44, height: 44, objectFit: 'contain' }} />
                     <span style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
                   </button>
+                ))}
+                    </div>
+                  </div>
                 ))}
               </div>
             )}

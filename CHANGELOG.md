@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-06
+- **Ready-made pictures grouped by theme.** In Ayarlar → Kelime ekle, a category's ready-made pictures now come in small groups with a heading: in Eşyalar for example *Giyim, Okul, Evde, Ulaşım, Hayvanlar, Çalgılar*; in Temel *Nezaket, Zaman, Renkler, Sayılar*. With more than 160 pictures, this makes the one you want much easier to find.
+
 ## 2026-12-05
 - **22 more ready-made pictures, with Ahmet's voice:**
   - Everyday things (Eşyalar): **Kalem, Defter, Çanta, Makas, Saat, Anahtar, Şemsiye, Gözlük**.

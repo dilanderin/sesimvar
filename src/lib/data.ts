@@ -196,7 +196,40 @@ export interface LibraryItem {
   label: string;
   category: CategoryId;
   src: string;
+  /** A small group inside the category (Hayvanlar, Renkler…), for Kelime ekle. */
+  theme?: string;
 }
+
+/** Groups for the ready-made pictures in Kelime ekle, in the order they are shown. */
+export const THEMES: { name: string; stems: string[] }[] = [
+  { name: 'Nezaket', stems: ['merhaba', 'tesekkurler', 'lutfen', 'ozur-dilerim', 'gunaydin', 'iyi-geceler'] },
+  { name: 'Zaman', stems: ['bugun', 'yarin', 'dun', 'sabah', 'aksam', 'gece'] },
+  { name: 'Ölçü', stems: ['buyuk', 'kucuk', 'cok', 'az'] },
+  { name: 'Renkler', stems: ['kirmizi', 'mavi', 'yesil', 'sari', 'turuncu', 'mor', 'pembe', 'siyah', 'beyaz', 'kahverengi'] },
+  { name: 'Sayılar', stems: ['bir', 'iki', 'uc', 'dort', 'bes', 'alti', 'yedi', 'sekiz', 'dokuz', 'on'] },
+  { name: 'Özel günler', stems: ['dogum-gunu', 'bayram', 'hediye', 'tatil', 'piknik'] },
+  { name: 'İnsanlar', stems: ['arkadas', 'kardes', 'bebek', 'ogretmen', 'hemsire', 'komsu'] },
+  { name: 'Hareket', stems: ['gidelim', 'geldi', 'gitti', 'otur', 'kalk', 'dur', 'uyu', 'saril'] },
+  { name: 'Yapmak', stems: ['ac', 'kapat', 'ic', 'ye', 'giyin'] },
+  { name: 'Etkinlikler', stems: ['yuruyus', 'resim-yap', 'sarki', 'yuzme', 'dans', 'top'] },
+  { name: 'Vücut', stems: ['goz', 'kulak', 'el', 'bogaz', 'sirt', 'ayak'] },
+  { name: 'Sağlık', stems: ['hastalandi', 'kan', 'vurdum', 'oksuruk', 'ates', 'iyi'] },
+  { name: 'Duygular', stems: ['uzgun', 'sikildim', 'seviyorum', 'ozledim', 'guzel', 'korktum', 'kizgin', 'heyecanli', 'utandim', 'sasirdim', 'komik', 'sakin', 'yalniz'] },
+  { name: 'Yiyecek', stems: ['kahvalti', 'peynir', 'zeytin', 'yumurta', 'simit', 'corba', 'makarna', 'pilav', 'tavuk', 'kofte', 'patates', 'domates', 'meyve', 'pizza'] },
+  { name: 'Tatlı ve atıştırmalık', stems: ['cikolata', 'dondurma', 'kek', 'biskuvi', 'cips'] },
+  { name: 'İçecek', stems: ['kahve', 'sut', 'ayran', 'meyve-suyu'] },
+  { name: 'Kendi bakımım', stems: ['dus', 'dis-fircala', 'el-yika', 'tiras', 'sac-tara', 'tirnak-kes', 'havlu'] },
+  { name: 'Hava', stems: ['soguk', 'yagmur', 'kar', 'gunesli'] },
+  { name: 'Giyim', stems: ['ayakkabi', 'mont', 'pijama', 'gozluk'] },
+  { name: 'Okul', stems: ['kalem', 'defter', 'canta', 'makas', 'kitap'] },
+  { name: 'Evde', stems: ['battaniye', 'isik', 'saat', 'anahtar', 'semsiye', 'para'] },
+  { name: 'Ulaşım', stems: ['araba', 'bisiklet', 'otobus', 'ucak', 'tren'] },
+  { name: 'Hayvanlar', stems: ['kedi', 'kopek', 'kus', 'balik', 'at', 'inek'] },
+  { name: 'Çalgılar', stems: ['davul', 'gitar', 'piyano', 'baglama'] },
+  { name: 'Ekran', stems: ['internet', 'muzik', 'video'] },
+  { name: 'Yerler', stems: ['hastane', 'park', 'market', 'disari', 'oda', 'okul', 'deniz'] },
+];
+const THEME_OF = new Map(THEMES.flatMap((t) => t.stems.map((st) => [st, t.name] as const)));
 
 /** Ready-made pictures that are not on the board yet. The board starts small;
  *  the family adds these from Ayarlar (they appear when the word is typed). */
@@ -380,7 +413,7 @@ export const LIBRARY: LibraryItem[] = (
   ] as [string, CategoryId, string][]
 )
   .filter(([, , stem]) => V2_PICTOS.has(stem))
-  .map(([label, category, stem]) => ({ label, category, src: `pictos/v2/${stem}.png` }));
+  .map(([label, category, stem]) => ({ label, category, src: `pictos/v2/${stem}.png`, theme: THEME_OF.get(stem) }));
 
 /** Library pictures whose word starts with (or contains) what was typed. */
 export function searchLibrary(query: string): LibraryItem[] {
