@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-07
+- **Find pictures by topic.** In Ayarlar → Kelime ekle, type a topic such as **hayvan**, **renk**, **yemek**, **içecek**, **müzik**, **kıyafet** or **sayı**, and that topic's ready-made pictures appear under the field. Tap one and its word is filled in (for example *Kedi*); the topic word itself is not added.
+
 ## 2026-12-06
 - **Ready-made pictures grouped by theme.** In Ayarlar → Kelime ekle, a category's ready-made pictures now come in small groups with a heading: in Eşyalar for example *Giyim, Okul, Evde, Ulaşım, Hayvanlar, Çalgılar*; in Temel *Nezaket, Zaman, Renkler, Sayılar*. With more than 160 pictures, this makes the one you want much easier to find.
 

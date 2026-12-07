@@ -201,31 +201,32 @@ export interface LibraryItem {
 }
 
 /** Groups for the ready-made pictures in Kelime ekle, in the order they are shown. */
-export const THEMES: { name: string; stems: string[] }[] = [
+/** `words`: other words a family might type for the theme ("hayvan", "yemek"). */
+export const THEMES: { name: string; stems: string[]; words?: string[] }[] = [
   { name: 'Nezaket', stems: ['merhaba', 'tesekkurler', 'lutfen', 'ozur-dilerim', 'gunaydin', 'iyi-geceler'] },
-  { name: 'Zaman', stems: ['bugun', 'yarin', 'dun', 'sabah', 'aksam', 'gece'] },
+  { name: 'Zaman', stems: ['bugun', 'yarin', 'dun', 'sabah', 'aksam', 'gece'], words: ['saat', 'gün'] },
   { name: 'Ölçü', stems: ['buyuk', 'kucuk', 'cok', 'az'] },
-  { name: 'Renkler', stems: ['kirmizi', 'mavi', 'yesil', 'sari', 'turuncu', 'mor', 'pembe', 'siyah', 'beyaz', 'kahverengi'] },
-  { name: 'Sayılar', stems: ['bir', 'iki', 'uc', 'dort', 'bes', 'alti', 'yedi', 'sekiz', 'dokuz', 'on'] },
-  { name: 'Özel günler', stems: ['dogum-gunu', 'bayram', 'hediye', 'tatil', 'piknik'] },
-  { name: 'İnsanlar', stems: ['arkadas', 'kardes', 'bebek', 'ogretmen', 'hemsire', 'komsu'] },
+  { name: 'Renkler', stems: ['kirmizi', 'mavi', 'yesil', 'sari', 'turuncu', 'mor', 'pembe', 'siyah', 'beyaz', 'kahverengi'], words: ['renk'] },
+  { name: 'Sayılar', stems: ['bir', 'iki', 'uc', 'dort', 'bes', 'alti', 'yedi', 'sekiz', 'dokuz', 'on'], words: ['sayı', 'rakam'] },
+  { name: 'Özel günler', stems: ['dogum-gunu', 'bayram', 'hediye', 'tatil', 'piknik'], words: ['kutlama', 'bayram'] },
+  { name: 'İnsanlar', stems: ['arkadas', 'kardes', 'bebek', 'ogretmen', 'hemsire', 'komsu'], words: ['kişi', 'aile'] },
   { name: 'Hareket', stems: ['gidelim', 'geldi', 'gitti', 'otur', 'kalk', 'dur', 'uyu', 'saril'] },
   { name: 'Yapmak', stems: ['ac', 'kapat', 'ic', 'ye', 'giyin'] },
-  { name: 'Etkinlikler', stems: ['yuruyus', 'resim-yap', 'sarki', 'yuzme', 'dans', 'top'] },
+  { name: 'Etkinlikler', stems: ['yuruyus', 'resim-yap', 'sarki', 'yuzme', 'dans', 'top'], words: ['etkinlik', 'oyun', 'spor'] },
   { name: 'Vücut', stems: ['goz', 'kulak', 'el', 'bogaz', 'sirt', 'ayak'] },
   { name: 'Sağlık', stems: ['hastalandi', 'kan', 'vurdum', 'oksuruk', 'ates', 'iyi'] },
-  { name: 'Duygular', stems: ['uzgun', 'sikildim', 'seviyorum', 'ozledim', 'guzel', 'korktum', 'kizgin', 'heyecanli', 'utandim', 'sasirdim', 'komik', 'sakin', 'yalniz'] },
-  { name: 'Yiyecek', stems: ['kahvalti', 'peynir', 'zeytin', 'yumurta', 'simit', 'corba', 'makarna', 'pilav', 'tavuk', 'kofte', 'patates', 'domates', 'meyve', 'pizza'] },
-  { name: 'Tatlı ve atıştırmalık', stems: ['cikolata', 'dondurma', 'kek', 'biskuvi', 'cips'] },
-  { name: 'İçecek', stems: ['kahve', 'sut', 'ayran', 'meyve-suyu'] },
-  { name: 'Kendi bakımım', stems: ['dus', 'dis-fircala', 'el-yika', 'tiras', 'sac-tara', 'tirnak-kes', 'havlu'] },
+  { name: 'Duygular', stems: ['uzgun', 'sikildim', 'seviyorum', 'ozledim', 'guzel', 'korktum', 'kizgin', 'heyecanli', 'utandim', 'sasirdim', 'komik', 'sakin', 'yalniz'], words: ['duygu', 'his'] },
+  { name: 'Yiyecek', stems: ['kahvalti', 'peynir', 'zeytin', 'yumurta', 'simit', 'corba', 'makarna', 'pilav', 'tavuk', 'kofte', 'patates', 'domates', 'meyve', 'pizza'], words: ['yemek', 'yiyecek'] },
+  { name: 'Tatlı ve atıştırmalık', stems: ['cikolata', 'dondurma', 'kek', 'biskuvi', 'cips'], words: ['tatlı', 'atıştırmalık'] },
+  { name: 'İçecek', stems: ['kahve', 'sut', 'ayran', 'meyve-suyu'], words: ['içecek', 'içmek'] },
+  { name: 'Kendi bakımım', stems: ['dus', 'dis-fircala', 'el-yika', 'tiras', 'sac-tara', 'tirnak-kes', 'havlu'], words: ['bakım', 'temizlik'] },
   { name: 'Hava', stems: ['soguk', 'yagmur', 'kar', 'gunesli'] },
-  { name: 'Giyim', stems: ['ayakkabi', 'mont', 'pijama', 'gozluk'] },
+  { name: 'Giyim', stems: ['ayakkabi', 'mont', 'pijama', 'gozluk'], words: ['kıyafet', 'elbise', 'giysi'] },
   { name: 'Okul', stems: ['kalem', 'defter', 'canta', 'makas', 'kitap'] },
   { name: 'Evde', stems: ['battaniye', 'isik', 'saat', 'anahtar', 'semsiye', 'para'] },
-  { name: 'Ulaşım', stems: ['araba', 'bisiklet', 'otobus', 'ucak', 'tren'] },
-  { name: 'Hayvanlar', stems: ['kedi', 'kopek', 'kus', 'balik', 'at', 'inek'] },
-  { name: 'Çalgılar', stems: ['davul', 'gitar', 'piyano', 'baglama'] },
+  { name: 'Ulaşım', stems: ['araba', 'bisiklet', 'otobus', 'ucak', 'tren'], words: ['araç', 'taşıt'] },
+  { name: 'Hayvanlar', stems: ['kedi', 'kopek', 'kus', 'balik', 'at', 'inek'], words: ['hayvan'] },
+  { name: 'Çalgılar', stems: ['davul', 'gitar', 'piyano', 'baglama'], words: ['çalgı', 'enstrüman', 'müzik'] },
   { name: 'Ekran', stems: ['internet', 'muzik', 'video'] },
   { name: 'Yerler', stems: ['hastane', 'park', 'market', 'disari', 'oda', 'okul', 'deniz'] },
 ];
@@ -414,6 +415,18 @@ export const LIBRARY: LibraryItem[] = (
 )
   .filter(([, , stem]) => V2_PICTOS.has(stem))
   .map(([label, category, stem]) => ({ label, category, src: `pictos/v2/${stem}.png`, theme: THEME_OF.get(stem) }));
+
+/** Themes the typed text names ("hayvan" → Hayvanlar), at least three letters. */
+export function themesFor(query: string): string[] {
+  const q = lowerTr(query.trim());
+  if (q.length < 3) return [];
+  return THEMES.filter((t) =>
+    [t.name, ...(t.words ?? [])].some((w) => {
+      const k = lowerTr(w);
+      return k.startsWith(q) || (q.startsWith(k) && k.length >= 3);
+    }),
+  ).map((t) => t.name);
+}
 
 /** Library pictures whose word starts with (or contains) what was typed. */
 export function searchLibrary(query: string): LibraryItem[] {

@@ -18,7 +18,7 @@ import {
   X,
   RotateCcw,
 } from 'lucide-react';
-import { CATEGORIES, CATEGORY_BY_ID, LIBRARY, THEMES, MAX_SLOTS_PER_CATEGORY, SLOTS_PER_CATEGORY, defaultSay, freeSlot, newWordId, searchLibrary, type CategoryId, type LibraryItem, type Picture, type Word } from '../lib/data';
+import { CATEGORIES, CATEGORY_BY_ID, LIBRARY, THEMES, MAX_SLOTS_PER_CATEGORY, SLOTS_PER_CATEGORY, defaultSay, freeSlot, newWordId, searchLibrary, themesFor, type CategoryId, type LibraryItem, type Picture, type Word } from '../lib/data';
 import { BackupError, createBackup, parseBackup, restoreBackup, saveBackupFile, summarize } from '../lib/backup';
 import { mix } from '../lib/color';
 import { isValidAddress, openMessages, smsUrl } from '../lib/messages';
@@ -351,6 +351,35 @@ function Recorder({
 
 // ------------------------------------------------------------ add a word
 
+/** One ready-made picture in Kelime ekle: tap to use it. */
+function LibraryTile({ item, onPick }: { item: LibraryItem; onPick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onPick}
+      style={{
+        ...btn,
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        gap: 4,
+        padding: '8px 4px 7px',
+        minHeight: 84,
+        borderRadius: 16,
+        background: C.soft,
+        fontSize: 13,
+        fontWeight: 600,
+        color: C.text,
+        minWidth: 0,
+      }}
+    >
+      <img src={item.src} alt="" loading="lazy" style={{ width: 44, height: 44, objectFit: 'contain' }} />
+      <span style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
+    </button>
+  );
+}
+
 /** Ready-made pictures in their themes (Hayvanlar, Renkler…), in THEMES order; the rest last. */
 function groupByTheme(items: LibraryItem[]): [string, LibraryItem[]][] {
   const order = new Map(THEMES.map((t, i) => [t.name, i]));
@@ -656,36 +685,29 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
                     {groups.length > 1 && <span style={{ fontSize: 13, fontWeight: 700, color: C.muted, padding: '2px 2px 0' }}>{theme}</span>}
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: 6 }}>
                 {items.map((item) => (
-                  <button
-                    key={item.src}
-                    type="button"
-                    onClick={() => setLabel(item.label)}
-                    style={{
-                      ...btn,
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: 4,
-                      padding: '8px 4px 7px',
-                      minHeight: 84,
-                      borderRadius: 16,
-                      background: C.soft,
-                      fontSize: 13,
-                      fontWeight: 600,
-                      color: C.text,
-                      minWidth: 0,
-                    }}
-                  >
-                    <img src={item.src} alt="" loading="lazy" style={{ width: 44, height: 44, objectFit: 'contain' }} />
-                    <span style={{ maxWidth: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{item.label}</span>
-                  </button>
+                  <LibraryTile key={item.src} item={item} onPick={() => setLabel(item.label)} />
                 ))}
                     </div>
                   </div>
                 ))}
               </div>
             )}
+          </div>
+        );
+      })()}
+      {mode === 'piktogram' && label.trim() && (() => {
+        // Typing a theme's name ("hayvan", "yemek") shows its pictures; tapping one makes it the word.
+        const themes = themesFor(label);
+        const items = LIBRARY.filter((i) => i.theme && themes.includes(i.theme) && !words.some((w) => w.label === i.label));
+        if (!items.length) return null;
+        return (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            <span style={fieldLabel}>Hazır resimler · {themes.join(', ')}</span>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: 6 }}>
+              {items.map((item) => (
+                <LibraryTile key={item.src} item={item} onPick={() => setLabel(item.label)} />
+              ))}
+            </div>
           </div>
         );
       })()}

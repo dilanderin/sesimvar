@@ -13,3 +13,16 @@ describe('ready-made picture themes', () => {
     expect(without).toEqual(['Kayboldu']);
   });
 });
+
+describe('finding pictures by theme name', () => {
+  it('knows a theme by its name or an everyday word for it', async () => {
+    const { themesFor } = await import('../data');
+    expect(themesFor('hayvan')).toEqual(['Hayvanlar']);
+    expect(themesFor('Hayvanlar')).toEqual(['Hayvanlar']);
+    expect(themesFor('renk')).toEqual(['Renkler']);
+    expect(themesFor('yemek')).toEqual(['Yiyecek']);
+    expect(themesFor('müzik')).toEqual(['Çalgılar']);
+    expect(themesFor('ha')).toEqual([]); // too short to guess
+    expect(themesFor('zürafa')).toEqual([]);
+  });
+});
