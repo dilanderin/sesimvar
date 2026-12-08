@@ -41,6 +41,13 @@ describe('word forms', () => {
     expect(wordForms({ id: 'w-zurafa-1', say: 'zürafa' })).toEqual([]);
   });
 
+  it('gives the 2026-12-08 verbs their forms, but not a person called Gül', () => {
+    expect(wordForms({ id: 'w-kos-1', say: 'Koş', category: 'eylem' })).toContain('koştu');
+    expect(wordForms({ id: 'w-zipla-1', say: 'Zıpla', category: 'eylem' })).toContain('zıpladım');
+    expect(wordForms({ id: 'w-gul-1', say: 'Gül', category: 'eylem' })).toContain('güldü');
+    expect(wordForms({ id: 'w-gul-2', say: 'Gül', category: 'kisiler' })).toEqual([]);
+  });
+
   it('says "Kolum acıyor" for Kol + acıyor, and leaves everything else alone', () => {
     const kol = { id: 'vucut-kol', say: 'kol' } as Word;
     expect(formBefore({ word: kol }, { say: 'acıyor' })).toBe('kolum');

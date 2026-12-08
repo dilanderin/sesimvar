@@ -84,6 +84,19 @@ const SAY_FORMS: Record<string, string[]> = {
   sarıl: ['sarılıyorum', 'sarıldım', 'sarıldı', 'sarılsın', 'sarılma'],
   aç: ['açıyorum', 'açtım', 'açtı', 'açsın', 'açma'],
   kapat: ['kapatıyorum', 'kapattım', 'kapattı', 'kapatsın', 'kapatma'],
+  // Action verbs added 2026-12-08.
+  konuş: ['konuşuyorum', 'konuştum', 'konuştu', 'konuşsun', 'konuşma'],
+  dinle: ['dinliyorum', 'dinledim', 'dinledi', 'dinlesin', 'dinleme'],
+  yaz: ['yazıyorum', 'yazdım', 'yazdı', 'yazsın', 'yazma'],
+  bul: ['buluyorum', 'buldum', 'buldu', 'bulsun', 'bulma'],
+  koş: ['koşuyorum', 'koştum', 'koştu', 'koşsun', 'koşma'],
+  zıpla: ['zıplıyorum', 'zıpladım', 'zıpladı', 'zıplasın', 'zıplama'],
+  temizle: ['temizliyorum', 'temizledim', 'temizledi', 'temizlesin', 'temizleme'],
+  yıka: ['yıkıyorum', 'yıkadım', 'yıkadı', 'yıkasın', 'yıkama'],
+  düşün: ['düşünüyorum', 'düşündüm', 'düşündü', 'düşünsün', 'düşünme'],
+  gül: ['gülüyorum', 'güldüm', 'güldü', 'gülsün', 'gülme'],
+  ağla: ['ağlıyorum', 'ağladım', 'ağladı', 'ağlasın', 'ağlama'],
+  göster: ['gösteriyorum', 'gösterdim', 'gösterdi', 'göstersin', 'gösterme'],
   // Body parts from Hazır resimler: "my …" first, like the built-in ones.
   göz: ['gözüm', 'gözlerim', 'gözüme', 'gözümde'],
   kulak: ['kulağım', 'kulaklarım', 'kulağıma', 'kulağımda'],
@@ -99,13 +112,19 @@ const SAY_FORMS: Record<string, string[]> = {
 };
 
 
-export function wordForms(word: Pick<Word, 'id'> & { label?: string; say?: string }): string[] {
+/** Spoken words that are also names ("Gül"): a person on Kişiler gets no verb forms. */
+const ALSO_A_NAME = new Set(['gül']);
+
+export function wordForms(word: Pick<Word, 'id'> & { label?: string; say?: string; category?: string }): string[] {
   // Zeki's boards saved before 2026-11-23 keep Güler Teyze under the "Teyze" id.
   const id = word.id === 'kisiler-teyze' && word.label === 'Güler Teyze' ? 'kisiler-guler-teyze' : word.id;
   if (id === 'kisiler-teyze' && word.label && word.label !== 'Teyze') return [];
   const byId = FORMS[id];
   if (byId) return byId;
-  return word.say ? (SAY_FORMS[lowerTr(word.say.trim())] ?? []) : [];
+  if (!word.say) return [];
+  const key = lowerTr(word.say.trim());
+  if (word.category === 'kisiler' && ALSO_A_NAME.has(key)) return [];
+  return SAY_FORMS[key] ?? [];
 }
 
 export const FORM_WORD_IDS = Object.keys(FORMS);

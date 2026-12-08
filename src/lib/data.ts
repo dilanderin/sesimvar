@@ -183,7 +183,7 @@ const SEEDS: Record<CategoryId | 'core', Seed[]> = {
 
 /** Pictograms redrawn for Sesim Var (outlined style), by file stem. Seed
  *  words use one of these when it exists, otherwise their original picture. */
-export const V2_PICTOS = new Set<string>(['ac', 'aciktim', 'aciyor', 'aksam', 'al', 'alti', 'anahtar', 'anne', 'ara', 'araba', 'arkadas', 'at', 'ates', 'ayak', 'ayakkabi', 'ayran', 'az', 'baba', 'bacak', 'baglama', 'bak', 'balik', 'banyo', 'bas', 'battaniye', 'bayram', 'bebek', 'bekle', 'ben', 'bes', 'beyaz', 'bilgisayar', 'bilmiyorum', 'bir', 'bisiklet', 'biskuvi', 'bitti', 'bogaz', 'bozuk', 'bugun', 'buyuk', 'calismiyor', 'canta', 'cay', 'cikolata', 'cips', 'cizgi-film', 'cok', 'corba', 'daha', 'dans', 'davul', 'defter', 'deniz', 'dis', 'dis-fircala', 'disari', 'dizi', 'dogum-gunu', 'doktor', 'dokuz', 'domates', 'dondurma', 'dort', 'dun', 'dur', 'dus', 'dustu', 'ekmek', 'ekran', 'el', 'el-yika', 'elazig', 'eve', 'evet', 'film', 'gece', 'gel', 'geldi', 'getir', 'gidelim', 'git', 'gitar', 'gitti', 'giyin', 'gonder', 'goz', 'gozluk', 'gunaydin', 'gunesli', 'guzel', 'haberler', 'hasta', 'hastalandi', 'hastane', 'havlu', 'hayir', 'hediye', 'hemsire', 'heyecanli', 'ic', 'iki', 'ilac', 'inek', 'internet', 'isik', 'istemiyorum', 'istiyorum', 'iyi', 'iyi-geceler', 'izle', 'kahvalti', 'kahve', 'kahverengi', 'kalem', 'kalk', 'kan', 'kapat', 'kar', 'kardes', 'karin', 'kasiniyor', 'kayboldu', 'kedi', 'kek', 'kim', 'kirildi', 'kirmizi', 'kisiler', 'kitap', 'kizardi', 'kizgin', 'kofte', 'kol', 'komik', 'komsu', 'kopek', 'korktum', 'koy', 'kucuk', 'kulak', 'kulaklik', 'kumanda', 'kus', 'lego', 'lutfen', 'makarna', 'makas', 'market', 'mavi', 'merhaba', 'meyve', 'meyve-suyu', 'minecraft', 'mont', 'mor', 'mutlu', 'muzik', 'ne', 'nerede', 'netflix', 'oda', 'ogretmen', 'oksuruk', 'okul', 'oldu', 'on', 'otobus', 'otur', 'oyna', 'oyun', 'oyun-kolu', 'ozledim', 'ozur-dilerim', 'para', 'park', 'patates', 'pembe', 'peynir', 'pijama', 'piknik', 'pilav', 'piyano', 'pizza', 'resim-yap', 'saat', 'sabah', 'sac-tara', 'sakin', 'sari', 'saril', 'sarj-bitti', 'sarj-kablosu', 'sarki', 'sasirdim', 'sekiz', 'semsiye', 'seviyorum', 'sicak', 'sikildim', 'simdi', 'simit', 'sirt', 'siyah', 'soguk', 'sonra', 'su', 'susadim', 'sut', 'tablet', 'tamam', 'tatil', 'tavuk', 'telefon', 'televizyon', 'tesekkurler', 'tiras', 'tirnak-kes', 'top', 'tren', 'turuncu', 'tuvalet', 'uc', 'ucak', 'usudum', 'utandim', 'uyku', 'uyu', 'uzgun', 'var', 'ver', 'video', 'vurdum', 'yagmur', 'yalniz', 'yap', 'yardim', 'yarin', 'ye', 'yedi', 'yemek', 'yesil', 'yok', 'yoruldum', 'youtube', 'yumurta', 'yuruyus', 'yuzme', 'zeytin']);
+export const V2_PICTOS = new Set<string>(['ac', 'aciktim', 'aciyor', 'agla', 'aksam', 'al', 'alti', 'anahtar', 'anne', 'ara', 'araba', 'arkadas', 'at', 'ates', 'ayak', 'ayakkabi', 'ayran', 'az', 'baba', 'bacak', 'baglama', 'bak', 'balik', 'banyo', 'bas', 'battaniye', 'bayram', 'bebek', 'bekle', 'ben', 'bes', 'beyaz', 'bilgisayar', 'bilmiyorum', 'bir', 'bisiklet', 'biskuvi', 'bitti', 'bogaz', 'bozuk', 'bugun', 'bul', 'buyuk', 'calismiyor', 'canta', 'cay', 'cikolata', 'cips', 'cizgi-film', 'cok', 'corba', 'daha', 'dans', 'davul', 'defter', 'deniz', 'dinle', 'dis', 'dis-fircala', 'disari', 'dizi', 'dogum-gunu', 'doktor', 'dokuz', 'domates', 'dondurma', 'dort', 'dun', 'dur', 'dus', 'dustu', 'dusun', 'ekmek', 'ekran', 'el', 'el-yika', 'elazig', 'eve', 'evet', 'film', 'gece', 'gel', 'geldi', 'getir', 'gidelim', 'git', 'gitar', 'gitti', 'giyin', 'gonder', 'goster', 'goz', 'gozluk', 'gul', 'gunaydin', 'gunesli', 'guzel', 'haberler', 'hasta', 'hastalandi', 'hastane', 'havlu', 'hayir', 'hediye', 'hemsire', 'heyecanli', 'ic', 'iki', 'ilac', 'inek', 'internet', 'isik', 'istemiyorum', 'istiyorum', 'iyi', 'iyi-geceler', 'izle', 'kahvalti', 'kahve', 'kahverengi', 'kalem', 'kalk', 'kan', 'kapat', 'kar', 'kardes', 'karin', 'kasiniyor', 'kayboldu', 'kedi', 'kek', 'kim', 'kirildi', 'kirmizi', 'kisiler', 'kitap', 'kizardi', 'kizgin', 'kofte', 'kol', 'komik', 'komsu', 'konus', 'kopek', 'korktum', 'kos', 'koy', 'kucuk', 'kulak', 'kulaklik', 'kumanda', 'kus', 'lego', 'lutfen', 'makarna', 'makas', 'market', 'mavi', 'merhaba', 'meyve', 'meyve-suyu', 'minecraft', 'mont', 'mor', 'mutlu', 'muzik', 'ne', 'nerede', 'netflix', 'oda', 'ogretmen', 'oksuruk', 'okul', 'oldu', 'on', 'otobus', 'otur', 'oyna', 'oyun', 'oyun-kolu', 'ozledim', 'ozur-dilerim', 'para', 'park', 'patates', 'pembe', 'peynir', 'pijama', 'piknik', 'pilav', 'piyano', 'pizza', 'resim-yap', 'saat', 'sabah', 'sac-tara', 'sakin', 'sari', 'saril', 'sarj-bitti', 'sarj-kablosu', 'sarki', 'sasirdim', 'sekiz', 'semsiye', 'seviyorum', 'sicak', 'sikildim', 'simdi', 'simit', 'sirt', 'siyah', 'soguk', 'sonra', 'su', 'susadim', 'sut', 'tablet', 'tamam', 'tatil', 'tavuk', 'telefon', 'televizyon', 'temizle', 'tesekkurler', 'tiras', 'tirnak-kes', 'top', 'tren', 'turuncu', 'tuvalet', 'uc', 'ucak', 'usudum', 'utandim', 'uyku', 'uyu', 'uzgun', 'var', 'ver', 'video', 'vurdum', 'yagmur', 'yalniz', 'yap', 'yardim', 'yarin', 'yaz', 'ye', 'yedi', 'yemek', 'yesil', 'yika', 'yok', 'yoruldum', 'youtube', 'yumurta', 'yuruyus', 'yuzme', 'zeytin', 'zipla']);
 
 function pictoSrc(file: string): string {
   const stem = file.replace(/\.(png|svg)$/, '');
@@ -210,8 +210,9 @@ export const THEMES: { name: string; stems: string[]; words?: string[] }[] = [
   { name: 'Sayılar', stems: ['bir', 'iki', 'uc', 'dort', 'bes', 'alti', 'yedi', 'sekiz', 'dokuz', 'on'], words: ['sayı', 'rakam'] },
   { name: 'Özel günler', stems: ['dogum-gunu', 'bayram', 'hediye', 'tatil', 'piknik'], words: ['kutlama', 'bayram'] },
   { name: 'İnsanlar', stems: ['arkadas', 'kardes', 'bebek', 'ogretmen', 'hemsire', 'komsu'], words: ['kişi', 'aile'] },
-  { name: 'Hareket', stems: ['gidelim', 'geldi', 'gitti', 'otur', 'kalk', 'dur', 'uyu', 'saril'] },
-  { name: 'Yapmak', stems: ['ac', 'kapat', 'ic', 'ye', 'giyin'] },
+  { name: 'Hareket', stems: ['gidelim', 'geldi', 'gitti', 'otur', 'kalk', 'dur', 'uyu', 'saril', 'kos', 'zipla'] },
+  { name: 'Yapmak', stems: ['ac', 'kapat', 'ic', 'ye', 'giyin', 'yaz', 'bul', 'temizle', 'yika', 'goster'] },
+  { name: 'Konuşma ve his', stems: ['konus', 'dinle', 'dusun', 'gul', 'agla'], words: ['konuşmak', 'duymak', 'gülmek', 'ağlamak'] },
   { name: 'Etkinlikler', stems: ['yuruyus', 'resim-yap', 'sarki', 'yuzme', 'dans', 'top'], words: ['etkinlik', 'oyun', 'spor'] },
   { name: 'Vücut', stems: ['goz', 'kulak', 'el', 'bogaz', 'sirt', 'ayak'] },
   { name: 'Sağlık', stems: ['hastalandi', 'kan', 'vurdum', 'oksuruk', 'ates', 'iyi'] },
@@ -411,6 +412,19 @@ export const LIBRARY: LibraryItem[] = (
     ['Sekiz', 'temel', 'sekiz'],
     ['Dokuz', 'temel', 'dokuz'],
     ['On', 'temel', 'on'],
+    // Action verbs (2026-12-08)
+    ['Konuş', 'eylem', 'konus'],
+    ['Dinle', 'eylem', 'dinle'],
+    ['Yaz', 'eylem', 'yaz'],
+    ['Bul', 'eylem', 'bul'],
+    ['Koş', 'eylem', 'kos'],
+    ['Zıpla', 'eylem', 'zipla'],
+    ['Temizle', 'eylem', 'temizle'],
+    ['Yıka', 'eylem', 'yika'],
+    ['Düşün', 'eylem', 'dusun'],
+    ['Gül', 'eylem', 'gul'],
+    ['Ağla', 'eylem', 'agla'],
+    ['Göster', 'eylem', 'goster'],
   ] as [string, CategoryId, string][]
 )
   .filter(([, , stem]) => V2_PICTOS.has(stem))

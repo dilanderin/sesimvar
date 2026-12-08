@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-08
+- **12 new action words, with pictures and Ahmet's voice** (Eylem, in Ayarlar → Kelime ekle): **Konuş, Dinle, Yaz, Bul, Koş, Zıpla, Temizle, Yıka, Düşün, Gül, Ağla, Göster**.
+  - Each one has forms when Kelime çekimleri is on, for example *koşuyorum, koştum, koştu, koşsun, koşma*.
+  - They sit in the groups *Hareket* (Koş, Zıpla), *Yapmak* (Yaz, Bul, Temizle, Yıka, Göster) and a new *Konuşma ve his* group (Konuş, Dinle, Düşün, Gül, Ağla).
+  - A person named *Gül* added to Kişiler does not get the verb forms.
+
 ## 2026-12-07
 - **Find pictures by topic.** In Ayarlar → Kelime ekle, type a topic such as **hayvan**, **renk**, **yemek**, **içecek**, **müzik**, **kıyafet** or **sayı**, and that topic's ready-made pictures appear under the field. Tap one and its word is filled in (for example *Kedi*); the topic word itself is not added.
 
