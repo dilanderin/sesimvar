@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-09
+- **12 more ready-made pictures, with Ahmet's voice** (Günlük, in Ayarlar → Kelime ekle):
+  - Fruit, in a new *Meyveler* group: **Elma, Muz, Portakal, Üzüm, Karpuz, Çilek** (next to *Meyve*).
+  - Favourite dishes, in *Yiyecek*: **Tost, Börek, Mantı, Lahmacun, Kebap, Hamburger**.
+  - Typing **meyve** in Kelime ekle shows all the fruit pictures.
+
 ## 2026-12-08
 - **12 new action words, with pictures and Ahmet's voice** (Eylem, in Ayarlar → Kelime ekle): **Konuş, Dinle, Yaz, Bul, Koş, Zıpla, Temizle, Yıka, Düşün, Gül, Ağla, Göster**.
   - Each one has forms when Kelime çekimleri is on, for example *koşuyorum, koştum, koştu, koşsun, koşma*.
