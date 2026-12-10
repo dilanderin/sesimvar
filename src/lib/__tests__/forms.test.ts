@@ -56,5 +56,10 @@ describe('word forms', () => {
     expect(formBefore({ word: kol }, { say: 'ver' })).toBeUndefined(); // not about pain
     expect(formBefore({ word: kol, form: 'kollarım' }, { say: 'acıyor' })).toBeUndefined(); // chosen form stays
     expect(formBefore({ word: { id: 'gunluk-su', say: 'su' } as Word }, { say: 'acıyor' })).toBeUndefined();
+    // 2026-12-10 body parts and states
+    expect(formBefore({ word: { id: 'w-burun-1', say: 'Burun' } as Word }, { say: 'akıyor' })).toBe('burnum');
+    expect(formBefore({ word: { id: 'w-mide-1', say: 'Mide' } as Word }, { say: 'bulanıyor' })).toBe('midem');
+    expect(formBefore({ word: { id: 'vucut-bas', say: 'baş' } as Word }, { say: 'dönüyor' })).toBe('başım');
+    expect(formBefore({ word: { id: 'w-parmak-1', say: 'Parmak' } as Word }, { say: 'uyuştu' })).toBe('parmağım');
   });
 });

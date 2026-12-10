@@ -14,6 +14,14 @@ describe('next-word suggestions', () => {
     expect(says(suggestNext(w('temel-ben'), words, undefined))).toEqual(['acıktım', 'susadım', 'yoruldum']);
   });
 
+  it('suggests how a body part feels: Burun → akıyor, Mide → bulanıyor', () => {
+    const add = (label: string, slot: number) => ({ id: `w-${slot}`, label, say: label, category: 'vucut' as const, slot, hidden: false });
+    const more = [...words, add('Burun', 12), add('Mide', 13), add('Akıyor', 14), add('Bulanıyor', 15)];
+    const find = (label: string) => more.find((x) => x.label === label)!;
+    expect(says(suggestNext(find('Burun'), more, undefined))[0]).toBe('Akıyor');
+    expect(says(suggestNext(find('Mide'), more, undefined))[0]).toBe('Bulanıyor');
+  });
+
   it('learns from sentences said on this device, and that comes first', () => {
     let counts = learnSentence(undefined, ['gunluk-su', 'core-daha']);
     counts = learnSentence(counts, ['gunluk-su', 'core-daha']);

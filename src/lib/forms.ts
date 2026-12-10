@@ -104,6 +104,12 @@ const SAY_FORMS: Record<string, string[]> = {
   boğaz: ['boğazım', 'boğazıma', 'boğazımda'],
   sırt: ['sırtım', 'sırtıma', 'sırtımda'],
   ayak: ['ayağım', 'ayaklarım', 'ayağıma', 'ayağımda'],
+  burun: ['burnum', 'burnuma', 'burnumda'],
+  ağız: ['ağzım', 'ağzıma', 'ağzımda'],
+  diz: ['dizim', 'dizlerim', 'dizime', 'dizimde'],
+  parmak: ['parmağım', 'parmaklarım', 'parmağıma', 'parmağımda'],
+  omuz: ['omzum', 'omuzlarım', 'omzuma', 'omzumda'],
+  mide: ['midem', 'mideme', 'midemde'],
   // People from Hazır resimler.
   kardeş: ['kardeşim', 'kardeşime', 'kardeşimi', 'kardeşimle'],
   öğretmen: ['öğretmenim', 'öğretmenime', 'öğretmenimi', 'öğretmenimle'],
@@ -133,8 +139,8 @@ export const SAY_FORM_TEXTS = Object.values(SAY_FORMS).flat();
 
 /** Body parts and what can be wrong with them: "Kol" + "acıyor" is said as
  *  "Kolum acıyor", the way people say it. */
-const BODY_PARTS = new Set(['kol', 'bacak', 'baş', 'karın', 'diş', 'göz', 'kulak', 'el', 'boğaz', 'sırt', 'ayak']);
-const BODY_STATES = new Set(['acıyor', 'ağrıyor', 'kaşınıyor', 'kızardı', 'kırıldı', 'kanıyor', 'şişti']);
+const BODY_PARTS = new Set(['kol', 'bacak', 'baş', 'karın', 'diş', 'göz', 'kulak', 'el', 'boğaz', 'sırt', 'ayak', 'burun', 'ağız', 'diz', 'parmak', 'omuz', 'mide']);
+const BODY_STATES = new Set(['acıyor', 'ağrıyor', 'kaşınıyor', 'kızardı', 'kırıldı', 'kanıyor', 'şişti', 'dönüyor', 'akıyor', 'bulanıyor', 'uyuştu']);
 
 /** The form the previous word should take before `next` ("kolum" before
  *  "acıyor"), or undefined to leave it as it is. A form the person chose

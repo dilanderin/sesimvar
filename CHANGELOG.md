@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-10
+- **12 new Vücut pictures, with Ahmet's voice, for saying where it hurts and how it feels** (Ayarlar → Kelime ekle → Vücut):
+  - Body parts: **Burun, Ağız, Diz, Parmak, Omuz, Mide**.
+  - How it feels: **Kanıyor, Şişti, Dönüyor, Akıyor, Bulanıyor, Uyuştu**.
+- **They make proper sentences by themselves:** *Burun* + *akıyor* is said "**Burnum akıyor**", *Baş* + *dönüyor* "**Başım dönüyor**", *Mide* + *bulanıyor* "**Midem bulanıyor**", *Parmak* + *kanıyor* "**Parmağım kanıyor**".
+- After a body part, the suggestions in the balloon offer what fits it (after *Burun*: akıyor, kanıyor; after *Mide*: bulanıyor), once those words are on the board.
+
 ## 2026-12-09
 - **12 more ready-made pictures, with Ahmet's voice** (Günlük, in Ayarlar → Kelime ekle):
   - Fruit, in a new *Meyveler* group: **Elma, Muz, Portakal, Üzüm, Karpuz, Çilek** (next to *Meyve*).
