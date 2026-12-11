@@ -2,6 +2,8 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNod
 import {
   Camera,
   ChevronLeft,
+  Delete,
+  Star,
   Download,
   GripVertical,
   Image as ImageIcon,
@@ -27,11 +29,14 @@ import { useRecorder, type Take } from '../lib/recorder';
 import { onVoicesChanged, pickVoice, previewVoice, setSpeechRate, setVoicePack, turkishVoices } from '../lib/speech';
 import { VOICE_PACKS, clipUrl } from '../lib/voice';
 import { profileForCode } from '../lib/profile';
+import { formBefore } from '../lib/forms';
 import {
+  addFavorite,
   addWord,
   canUndoReset,
   getProfile,
   setProfile,
+  toggleFavorite,
   deleteBlob,
   resetToOriginal,
   undoReset,
@@ -47,7 +52,7 @@ import {
   type TapGuard,
   type ThemeChoice,
 } from '../lib/store';
-import { formatDuration, lowerTr, voiceLabel } from '../lib/turkish';
+import { formatDuration, lowerTr, upperFirstTr, voiceLabel } from '../lib/turkish';
 import { Parrot } from './Parrot';
 import { useStage } from './Stage';
 import { WordPicture } from './WordPicture';
@@ -1009,6 +1014,155 @@ function CoreRowEditor() {
   );
 }
 
+/** One word of a sentence being made in Hazır cümleler. */
+type DraftWord = { word: Word; form?: string };
+const keyOf = (d: DraftWord) => (d.form ? `${d.word.id}::${d.form}` : d.word.id);
+
+/** Make a sentence by tapping words, without saying it, and keep it with the
+ *  starred ones ("Kayıtlı" at the top of Son cümleler on the board). */
+function SavedSentences() {
+  const { words, settings, favorites } = useAppState();
+  const [draft, setDraft] = useState<DraftWord[]>([]);
+  const [category, setCategory] = useState<CategoryId>('temel');
+  const [message, setMessage] = useState('');
+  const visible = words.filter((w) => !w.hidden);
+  const core = settings.core.map((id) => visible.find((w) => w.id === id)).filter((w): w is Word => !!w);
+  const inCategory = visible.filter((w) => w.category === category).sort((a, b) => a.slot - b.slot);
+  const saved = (favorites ?? []).map((keys) => ({
+    keys,
+    ws: keys.flatMap((key): DraftWord[] => {
+      const [id, form] = key.split('::');
+      const word = words.find((w) => w.id === id);
+      return word ? [{ word, form: form || undefined }] : [];
+    }),
+  })).filter((x) => x.ws.length > 0);
+  // Written the way the balloon on the board writes it: "Kolum acıyor".
+  const said = (d: DraftWord, i: number) => (i === 0 ? upperFirstTr(d.form ?? d.word.say) : (d.form ?? d.word.say));
+  const text = (ws: DraftWord[]) => ws.map(said).join(' ');
+
+  const pick = (word: Word) => {
+    setMessage('');
+    setDraft((d) => {
+      const last = d[d.length - 1];
+      // "Baş" + "dönüyor" becomes "Başım dönüyor", as on the board.
+      const form = last ? formBefore(last, word) : undefined;
+      const head = last && form ? [...d.slice(0, -1), { ...last, form }] : d;
+      return [...head, { word }];
+    });
+  };
+  /** Take the last word off, and undo the "Başım" it caused. */
+  const removeLast = () =>
+    setDraft((d) => {
+      const removed = d[d.length - 1];
+      const rest = d.slice(0, -1);
+      const last = rest[rest.length - 1];
+      if (!removed || !last?.form || formBefore({ word: last.word }, removed.word) !== last.form) return rest;
+      return [...rest.slice(0, -1), { word: last.word }];
+    });
+  const save = () => {
+    if (!draft.length) return;
+    addFavorite(draft.map(keyOf));
+    setMessage(`“${text(draft)}” kaydedildi. Tahtada Son cümleler'in en üstünde.`);
+    setDraft([]);
+  };
+  const wordButton = (w: Word) => (
+    <button
+      key={w.id}
+      type="button"
+      onClick={() => pick(w)}
+      style={{ ...btn, flex: 'none', padding: '6px 10px 6px 6px', borderRadius: 12, background: C.soft, display: 'flex', gap: 6, alignItems: 'center', fontSize: 14, fontWeight: 600, color: C.text, minHeight: 40 }}
+    >
+      <WordPicture picture={w.picture} label={w.label} size={26} />
+      {w.label}
+    </button>
+  );
+
+  return (
+    <Card title="Hazır cümleler">
+      <div style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>
+        Sık gereken cümleleri önceden hazırlayın: kelimelere dokunup kaydedin. Tahtada Son cümleler'de yıldızlı olarak en üstte durur, tek dokunuşla söylenir.
+      </div>
+      {saved.length > 0 && (
+        <ul aria-label="Kayıtlı cümleler" style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: 6 }}>
+          {saved.map((x) => (
+            <li key={x.keys.join('|')} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 6px 6px 10px', borderRadius: 14, background: C.soft }}>
+              <Star size={16} fill="#F5B301" color="#C98F00" aria-hidden="true" style={{ flex: 'none' }} />
+              <span style={{ display: 'flex', gap: 2, flex: 'none' }}>
+                {x.ws.slice(0, 4).map((d, i) => (
+                  <WordPicture key={i} picture={d.word.picture} label={d.word.label} size={22} />
+                ))}
+              </span>
+              <span style={{ flex: 1, minWidth: 0, fontSize: 15, fontWeight: 600, color: C.text, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{text(x.ws)}</span>
+              <button
+                type="button"
+                aria-label={`“${text(x.ws)}” cümlesini sil`}
+                onClick={() => toggleFavorite(x.keys)}
+                style={{ ...btn, width: 36, height: 36, borderRadius: 12, background: '#FFFFFF', color: C.muted, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none' }}
+              >
+                <X size={18} aria-hidden="true" />
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <div style={{ display: 'flex', alignItems: 'center', gap: 6, minHeight: 50, padding: '6px 6px 6px 10px', borderRadius: 16, border: `2px dashed ${C.line}`, background: '#FFFFFF' }}>
+        <div aria-live="polite" style={{ flex: 1, minWidth: 0, display: 'flex', flexWrap: 'wrap', gap: 4, alignItems: 'center' }}>
+          {draft.length === 0 ? (
+            <span style={{ fontSize: 14, fontWeight: 500, color: C.muted }}>Aşağıdan kelimelere dokunun</span>
+          ) : (
+            draft.map((d, i) => (
+              <span key={i} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '3px 8px 3px 4px', borderRadius: 10, background: C.soft, fontSize: 15, fontWeight: 700, color: C.text }}>
+                <WordPicture picture={d.word.picture} label={d.word.label} size={22} />
+                {said(d, i)}
+              </span>
+            ))
+          )}
+        </div>
+        <button
+          type="button"
+          aria-label="Son kelimeyi sil"
+          disabled={!draft.length}
+          onClick={removeLast}
+          style={{ ...btn, width: 40, height: 40, borderRadius: 12, background: C.soft, color: C.muted, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: 'none', opacity: draft.length ? 1 : 0.4 }}
+        >
+          <Delete size={20} aria-hidden="true" />
+        </button>
+      </div>
+      {core.length > 0 && <div className="kb-noscrollbar" style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2 }}>{core.map(wordButton)}</div>}
+      <div className="kb-noscrollbar" style={{ display: 'flex', gap: 6, overflowX: 'auto', paddingBottom: 2 }}>
+        {CATEGORIES.map((c) => (
+          <CategoryChip key={c.id} id={c.id} small on={category === c.id} onClick={() => setCategory(c.id)} />
+        ))}
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, maxHeight: 190, overflowY: 'auto' }}>
+        {inCategory.length ? inCategory.map(wordButton) : <span style={{ fontSize: 14, fontWeight: 500, color: C.muted }}>Bu kategoride görünen kelime yok.</span>}
+      </div>
+      <button
+        type="button"
+        disabled={!draft.length}
+        onClick={save}
+        style={{
+          ...btn,
+          height: 52,
+          borderRadius: 18,
+          background: draft.length ? C.orange : '#F3B79A',
+          boxShadow: draft.length ? `0 10px 20px rgba(232,89,12,0.25), inset 0 -5px 0 ${C.orangeInset}` : 'none',
+          color: '#FFFFFF',
+          fontSize: 18,
+          fontWeight: 700,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: 8,
+        }}
+      >
+        <Star size={20} aria-hidden="true" /> Cümleyi kaydet
+      </button>
+      {message && <div role="status" style={{ fontSize: 14, fontWeight: 600, color: '#2F7D32' }}>{message}</div>}
+    </Card>
+  );
+}
+
 // ---------------------------------------------------- appearance + voice
 
 function Appearance() {
@@ -1617,6 +1771,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
               </div>
             )}
             <CoreRowEditor />
+            <SavedSentences />
             <Appearance />
             {portrait && <VoiceAndParrot />}
             <SendSetup />
@@ -1653,6 +1808,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           {portrait && (
             <>
               <CoreRowEditor />
+            <SavedSentences />
               <SendSetup />
               <Backup />
               <FamilyBoard />
@@ -1671,6 +1827,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
         {!portrait && (
           <div className="kb-noscrollbar" style={{ display: 'flex', flexDirection: 'column', gap: 18, minHeight: 0, overflowY: 'auto', paddingBottom: 12 }}>
             <CoreRowEditor />
+            <SavedSentences />
             <Appearance />
             <VoiceAndParrot />
             <SendSetup />

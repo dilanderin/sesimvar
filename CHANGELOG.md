@@ -1,5 +1,8 @@
 # Changelog
 
+## 2026-12-11
+- **Hazır cümleler** (Ayarlar): the family can now prepare sentences ahead of time, without saying them first. Tap words to build a sentence (for example *Kol* + *acıyor* becomes "**Kolum acıyor**"), then tap **Cümleyi kaydet**. On the board it is at the top of **Son cümleler** with a star, so it can be said with one tap. Saved sentences are listed in the same card and can be removed with ✕.
+
 ## 2026-12-10
 - **12 new Vücut pictures, with Ahmet's voice, for saying where it hurts and how it feels** (Ayarlar → Kelime ekle → Vücut):
   - Body parts: **Burun, Ağız, Diz, Parmak, Omuz, Mide**.

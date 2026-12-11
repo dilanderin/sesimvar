@@ -465,6 +465,17 @@ export function toggleFavorite(keys: string[]) {
   });
 }
 
+/** Keep a sentence the family made in Ayarlar at the top of the starred ones (no-op if already starred). */
+export function addFavorite(keys: string[]) {
+  if (!keys.length) return;
+  const k = keys.join('|');
+  setState((s) => {
+    const favs = s.favorites ?? [];
+    if (favs.some((f) => f.join('|') === k)) return s;
+    return { ...s, favorites: [keys, ...favs].slice(0, FAVORITES_LIMIT) };
+  });
+}
+
 /** Clears the recent sentences; starred ones stay. */
 export function clearHistory() {
   setState((s) => ({ ...s, history: [] }));
