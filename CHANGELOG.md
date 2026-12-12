@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-12
+- **12 more ready-made pictures of things at home, with Ahmet's voice** (Eşyalar, in Ayarlar → Kelime ekle):
+  - In a new *Mutfak* group: **Bardak, Tabak, Kaşık, Çatal**.
+  - In *Evde*: **Yatak, Yastık, Kapı, Pencere, Masa, Sandalye**.
+  - In *Kendi bakımım*: **Sabun, Diş macunu**.
+  - Typing **mutfak** in Kelime ekle shows the kitchen pictures.
+
 ## 2026-12-11
 - **Hazır cümleler** (Ayarlar): the family can now prepare sentences ahead of time, without saying them first. Tap words to build a sentence (for example *Kol* + *acıyor* becomes "**Kolum acıyor**"), then tap **Cümleyi kaydet**. On the board it is at the top of **Son cümleler** with a star, so it can be said with one tap. Saved sentences are listed in the same card and can be removed with ✕.
 
