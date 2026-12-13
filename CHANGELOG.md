@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-13
+- **Word forms for the ready-made things, foods and places, with Ahmet's voice.** With *Kelime çekimleri* on (Ayarlar → Görünüm), holding a card now offers forms for about 90 more words, for example:
+  - Things: *Bardak* → **bardağı, bardağa, bardakta, bardağım**; *Kitap* → kitabı…
+  - Animals: *Kedi* → kediyi, kediye, **kediler**, kedim.
+  - Food: *Elma* → **elmayı**, elmaya, elmada, **elmadan**.
+  - Places and vehicles: *Market* → **markete**, markette, marketten; *Otobüs* → otobüse…
+  - So sentences like "Bardağı ver" or "Markete gidelim" come out right.
+- The app keeps these 350 new recordings for offline use, so the first update downloads about 1.5 MB more.
+
 ## 2026-12-12
 - **12 more ready-made pictures of things at home, with Ahmet's voice** (Eşyalar, in Ayarlar → Kelime ekle):
   - In a new *Mutfak* group: **Bardak, Tabak, Kaşık, Çatal**.

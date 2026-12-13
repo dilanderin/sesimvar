@@ -41,6 +41,16 @@ describe('word forms', () => {
     expect(wordForms({ id: 'w-zurafa-1', say: 'zürafa' })).toEqual([]);
   });
 
+  it('gives ready-made things, foods and places their forms (2026-12-13)', () => {
+    expect(wordForms({ id: 'w-bardak-1', say: 'Bardak' })).toEqual(['bardağı', 'bardağa', 'bardakta', 'bardağım']);
+    expect(wordForms({ id: 'w-kitap-1', say: 'kitap' })).toContain('kitabı');
+    expect(wordForms({ id: 'w-saat-1', say: 'Saat' })).toContain('saati');
+    expect(wordForms({ id: 'w-simit-1', say: 'simit' })).toContain('simidi');
+    expect(wordForms({ id: 'w-market-1', say: 'Market' })).toEqual(['markete', 'markette', 'marketten', 'marketi']);
+    expect(wordForms({ id: 'w-dis-macunu-1', say: 'Diş macunu' })).toContain('diş macununu');
+    expect(wordForms({ id: 'w-kedi-1', say: 'Kedi' })).toContain('kediler');
+  });
+
   it('gives the 2026-12-08 verbs their forms, but not a person called Gül', () => {
     expect(wordForms({ id: 'w-kos-1', say: 'Koş', category: 'eylem' })).toContain('koştu');
     expect(wordForms({ id: 'w-zipla-1', say: 'Zıpla', category: 'eylem' })).toContain('zıpladım');
