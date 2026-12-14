@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-14
+- **12 new places, with pictures, Ahmet's voice and word forms** (Yerler, in Ayarlar → Kelime ekle):
+  - At home, in *Evin yerleri*: **Mutfak, Bahçe, Balkon, Salon**.
+  - Nearby, in *Mahallede*: **Bakkal, Fırın, Eczane, Berber, Cami, Restoran, Sinema, Havuz**.
+  - Holding a card (with *Kelime çekimleri* on) offers **mutfağa, mutfakta, mutfaktan…**, so "Bahçeye gidelim" or "Eczaneye git" come out right.
+  - Typing **mahalle** in Kelime ekle shows the nearby places.
+
 ## 2026-12-13
 - **Word forms for the ready-made things, foods and places, with Ahmet's voice.** With *Kelime çekimleri* on (Ayarlar → Görünüm), holding a card now offers forms for about 90 more words, for example:
   - Things: *Bardak* → **bardağı, bardağa, bardakta, bardağım**; *Kitap* → kitabı…

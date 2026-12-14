@@ -49,6 +49,8 @@ describe('word forms', () => {
     expect(wordForms({ id: 'w-market-1', say: 'Market' })).toEqual(['markete', 'markette', 'marketten', 'marketi']);
     expect(wordForms({ id: 'w-dis-macunu-1', say: 'Diş macunu' })).toContain('diş macununu');
     expect(wordForms({ id: 'w-kedi-1', say: 'Kedi' })).toContain('kediler');
+    expect(wordForms({ id: 'w-mutfak-1', say: 'Mutfak' })[0]).toBe('mutfağa');
+    expect(wordForms({ id: 'w-eczane-1', say: 'Eczane' })[0]).toBe('eczaneye');
   });
 
   it('gives the 2026-12-08 verbs their forms, but not a person called Gül', () => {

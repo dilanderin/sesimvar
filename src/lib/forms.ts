@@ -209,6 +209,18 @@ const SAY_FORMS: Record<string, string[]> = {
   uçak: ['uçağa', 'uçakta', 'uçaktan', 'uçağı'],
   tren: ['trene', 'trende', 'trenden', 'treni'],
   bisiklet: ['bisiklete', 'bisiklette', 'bisikletten', 'bisikleti'],
+  mutfak: ['mutfağa', 'mutfakta', 'mutfaktan', 'mutfağı'],
+  bahçe: ['bahçeye', 'bahçede', 'bahçeden', 'bahçeyi'],
+  balkon: ['balkona', 'balkonda', 'balkondan', 'balkonu'],
+  salon: ['salona', 'salonda', 'salondan', 'salonu'],
+  bakkal: ['bakkala', 'bakkalda', 'bakkaldan', 'bakkalı'],
+  fırın: ['fırına', 'fırında', 'fırından', 'fırını'],
+  eczane: ['eczaneye', 'eczanede', 'eczaneden', 'eczaneyi'],
+  berber: ['berbere', 'berberde', 'berberden', 'berberi'],
+  cami: ['camiye', 'camide', 'camiden', 'camiyi'],
+  restoran: ['restorana', 'restoranda', 'restorandan', 'restoranı'],
+  sinema: ['sinemaya', 'sinemada', 'sinemadan', 'sinemayı'],
+  havuz: ['havuza', 'havuzda', 'havuzdan', 'havuzu'],
 };
 
 
