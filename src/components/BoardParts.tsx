@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, type CSSProperties, type ReactNode } from 'react';
+import { createContext, forwardRef, useContext, useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowUp, Delete, Hand, Trash2, Volume2 } from 'lucide-react';
 import type { Category, Word } from '../lib/data';
 import type { Theme, Tones } from '../lib/theme';
@@ -21,46 +21,74 @@ const resetButton: CSSProperties = {
 // ------------------------------------------------------------- long press
 
 const LONG_PRESS_MS = 450;
+/** In "hold to select" mode the forms open this long after the card is selectable. */
+const FORMS_AFTER_HOLD_MS = 600;
 
-/** Hold a card to open its word forms. A normal tap is untouched: the click
- *  that follows a long press is swallowed, any other click goes through. */
-function useLongPress(onLong: ((el: HTMLElement) => void) | undefined) {
+/** "Basılı tutunca seç" (Ayarlar): a card counts only after the finger stayed
+ *  on it this many ms (0 = off). Provided by the Board. */
+export const HoldSelectContext = createContext(0);
+
+/** Press handling shared by the cards.
+ *  - Hold a card to open its word forms. A normal tap is untouched: the click
+ *    that follows a long press is swallowed, any other click goes through.
+ *  - With "hold to select" on, a quick touch is ignored: the card is chosen
+ *    when the finger is lifted after holdMs (a bar fills meanwhile). Clicks
+ *    without a pointer (keyboard, switch access) always count. */
+function usePress(onLong: ((el: HTMLElement) => void) | undefined) {
+  const holdMs = useContext(HoldSelectContext);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const fired = useRef(false);
   const start = useRef({ x: 0, y: 0 });
+  const downAt = useRef(0);
+  const [holding, setHolding] = useState(false);
   const cancel = () => {
     if (timer.current) clearTimeout(timer.current);
     timer.current = null;
   };
-  const handlers = onLong
-    ? {
-        onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
-          fired.current = false;
-          start.current = { x: e.clientX, y: e.clientY };
-          const el = e.currentTarget;
-          cancel();
-          timer.current = setTimeout(() => {
-            fired.current = true;
-            timer.current = null;
-            onLong(el);
-          }, LONG_PRESS_MS);
-        },
-        onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
-          if (timer.current && Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 12) cancel();
-        },
-        onPointerUp: cancel,
-        onPointerLeave: cancel,
-        onPointerCancel: cancel,
-        onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
-      }
-    : {};
-  /** True (once) if this click ends a long press and should be ignored. */
-  const consume = () => {
-    if (!fired.current) return false;
-    fired.current = false;
-    return true;
+  const release = () => {
+    cancel();
+    setHolding(false);
   };
-  return { handlers, consume };
+  useEffect(() => cancel, []);
+  const handlers =
+    onLong || holdMs
+      ? {
+          onPointerDown: (e: React.PointerEvent<HTMLElement>) => {
+            fired.current = false;
+            start.current = { x: e.clientX, y: e.clientY };
+            downAt.current = Date.now();
+            if (holdMs) setHolding(true);
+            const el = e.currentTarget;
+            cancel();
+            if (!onLong) return;
+            timer.current = setTimeout(() => {
+              fired.current = true;
+              timer.current = null;
+              setHolding(false);
+              onLong(el);
+            }, holdMs ? holdMs + FORMS_AFTER_HOLD_MS : LONG_PRESS_MS);
+          },
+          onPointerMove: (e: React.PointerEvent<HTMLElement>) => {
+            if (timer.current && Math.hypot(e.clientX - start.current.x, e.clientY - start.current.y) > 12) cancel();
+          },
+          onPointerUp: release,
+          onPointerLeave: release,
+          onPointerCancel: release,
+          onContextMenu: (e: React.MouseEvent) => e.preventDefault(),
+        }
+      : {};
+  /** True if this click should be ignored: it ends a long press, or (in
+   *  "hold to select" mode) the finger was lifted too soon. */
+  const ignore = (e: React.MouseEvent) => {
+    if (fired.current) {
+      fired.current = false;
+      return true;
+    }
+    return holdMs > 0 && e.detail !== 0 && Date.now() - downAt.current < holdMs;
+  };
+  const holdClass = holding ? ' kb-holding' : '';
+  const holdStyle = holdMs ? { ['--kb-hold-ms' as string]: `${holdMs}ms` } : {};
+  return { handlers, ignore, holdClass, holdStyle };
 }
 
 // ---------------------------------------------------------------- word card
@@ -99,15 +127,15 @@ interface WordCardProps {
 }
 
 export function WordCard({ word, tones, theme, size, ring, jelly, hiddenPicture, onTap, onLongPress, compact, children }: WordCardProps) {
-  const lp = useLongPress(onLongPress ? (el) => onLongPress(word, el) : undefined);
+  const lp = usePress(onLongPress ? (el) => onLongPress(word, el) : undefined);
   return (
     <button
       type="button"
-      className={'kb-card' + (jelly ? ' kb-jelly' : '')}
+      className={'kb-card' + (jelly ? ' kb-jelly' : '') + lp.holdClass}
       aria-label={onLongPress ? `${word.label} (basılı tutunca çekimler)` : word.label}
       {...lp.handlers}
       onClick={(e) => {
-        if (lp.consume()) return;
+        if (lp.ignore(e)) return;
         onTap(word, (e.currentTarget.querySelector('[data-circle]') as HTMLElement) ?? e.currentTarget);
       }}
       style={{
@@ -118,6 +146,8 @@ export function WordCard({ word, tones, theme, size, ring, jelly, hiddenPicture,
         padding: compact ? '6px 4px 8px' : '10px 8px 12px',
         borderRadius: compact ? 22 : 36,
         background: theme.surface,
+        ...lp.holdStyle,
+        ['--kb-hold-color' as string]: tones.base,
         ['--kb-shadow' as string]: `0 12px 24px ${tones.cardShadow}`,
         ['--kb-shadow-pressed' as string]: `0 5px 10px ${tones.cardShadow}`,
         ['--kb-inset' as string]: tones.cardInset,
@@ -190,15 +220,15 @@ export function CoreTile({
 }) {
   const portrait = orientation === 'portrait';
   const circle = compact ? 34 : portrait ? 50 : 54;
-  const lp = useLongPress(onLongPress ? (el) => onLongPress(word, el) : undefined);
+  const lp = usePress(onLongPress ? (el) => onLongPress(word, el) : undefined);
   return (
     <button
       type="button"
-      className="kb-card"
+      className={'kb-card' + lp.holdClass}
       aria-label={word.label}
       {...lp.handlers}
       onClick={(e) => {
-        if (lp.consume()) return;
+        if (lp.ignore(e)) return;
         onTap(word, (e.currentTarget.querySelector('[data-circle]') as HTMLElement) ?? e.currentTarget);
       }}
       style={{
@@ -208,6 +238,8 @@ export function CoreTile({
         padding: compact ? '0 2px' : '0 6px',
         borderRadius: compact ? 18 : 30,
         background: theme.surface,
+        ...lp.holdStyle,
+        ['--kb-hold-color' as string]: ringColor,
         ['--kb-shadow' as string]: `0 8px 18px ${theme.shadow(0.1)}`,
         ['--kb-shadow-pressed' as string]: `0 3px 8px ${theme.shadow(0.1)}`,
         ['--kb-inset' as string]: theme.surfaceInset,
@@ -341,14 +373,21 @@ export function SuggestionChip({
 }) {
   const portrait = orientation === 'portrait';
   const z = compact ? { w: 56, h: 58, circle: 32, font: 11 } : portrait ? { w: 74, h: 74, circle: 42, font: 13 } : { w: 80, h: 82, circle: 46, font: 14 };
+  const lp = usePress(undefined);
   return (
     <button
       type="button"
-      className="kb-press-small"
+      className={'kb-press-small' + lp.holdClass}
       aria-label={`Öneri: ${word.label}`}
-      onClick={(e) => onTap(word, (e.currentTarget.querySelector('[data-circle]') as HTMLElement) ?? e.currentTarget)}
+      {...lp.handlers}
+      onClick={(e) => {
+        if (lp.ignore(e)) return;
+        onTap(word, (e.currentTarget.querySelector('[data-circle]') as HTMLElement) ?? e.currentTarget);
+      }}
       style={{
         ...resetButton,
+        ...lp.holdStyle,
+        ['--kb-hold-color' as string]: t.base,
         display: 'inline-flex',
         flexDirection: 'column',
         alignItems: 'center',

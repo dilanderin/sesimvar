@@ -36,6 +36,7 @@ describe('recent sentences and new settings', () => {
     expect(s.history).toEqual([]);
     expect(s.settings.speechRate).toBe('normal');
     expect(s.settings.tapGuardMs).toBe(0);
+    expect(s.settings.holdMs).toBe(0); // hold to select starts off
     expect(s.settings.size).toBe('large'); // the family's own choices are kept
     expect(s.settings.theme).toBe('night');
   });

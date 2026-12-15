@@ -24,6 +24,8 @@ export interface Settings {
   speechRate: SpeechRate;
   /** Ignore another card tap within this many ms (0 = off), for unsteady hands. */
   tapGuardMs: TapGuard;
+  /** "Basılı tutunca seç": a card counts only when held this many ms (0 = off), for unsteady hands. */
+  holdMs: HoldSelect;
   /** Gönder opens Messages to this person (phone number or iMessage address). Empty: Gönder only speaks. */
   sendTo: { name: string; address: string };
   /** Hold a card to choose a word form (kolum, suya, geliyorum…). Off by default. */
@@ -39,6 +41,7 @@ export interface Settings {
 
 export type SpeechRate = 'slow' | 'normal' | 'fast';
 export type TapGuard = 0 | 500 | 1000;
+export type HoldSelect = 0 | 300 | 600;
 
 /** Most recent first; each sentence is a list of word ids. */
 export const HISTORY_LIMIT = 12;
@@ -80,6 +83,7 @@ export function initialState(profile: Profile = activeProfile): AppState {
       core: words.filter((w) => w.category === 'core').map((w) => w.id),
       speechRate: 'normal',
       tapGuardMs: 0,
+      holdMs: 0,
       sendTo: { name: '', address: '' },
       wordForms: false,
       secondPage: true,

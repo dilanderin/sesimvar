@@ -16,6 +16,7 @@ import {
   CategoryNav,
   CoreTile,
   EmptyHint,
+  HoldSelectContext,
   RoundIconButton,
   SentenceChip,
   SuggestionChip,
@@ -812,6 +813,7 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
   };
 
   return (
+    <HoldSelectContext.Provider value={settings.holdMs ?? 0}>
     <main
       aria-label="Sesim Var"
       style={{
@@ -1042,6 +1044,7 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
       ))}
       {confetti > 0 && <Confetti key={confetti} width={stageW} height={stageH} />}
     </main>
+    </HoldSelectContext.Provider>
   );
 }
 

@@ -51,6 +51,8 @@ describe('word forms', () => {
     expect(wordForms({ id: 'w-kedi-1', say: 'Kedi' })).toContain('kediler');
     expect(wordForms({ id: 'w-mutfak-1', say: 'Mutfak' })[0]).toBe('mutfağa');
     expect(wordForms({ id: 'w-eczane-1', say: 'Eczane' })[0]).toBe('eczaneye');
+    expect(wordForms({ id: 'w-corap-1', say: 'Çorap' })).toEqual(['çorabı', 'çoraba', 'çorapta', 'çorabım']);
+    expect(wordForms({ id: 'w-tisort-1', say: 'Tişört' })).toContain('tişörtüm');
   });
 
   it('gives the 2026-12-08 verbs their forms, but not a person called Gül', () => {

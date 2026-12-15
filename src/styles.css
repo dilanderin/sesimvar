@@ -62,6 +62,29 @@ select:focus-visible {
   transform: translateY(2px);
 }
 
+/* ---- Hold to select (Ayarlar): a bar fills while the finger stays on a card;
+   the card counts once it is full. */
+.kb-holding {
+  position: relative;
+}
+.kb-holding::after {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 5px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--kb-hold-color, #3a2420);
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: kb-hold-fill var(--kb-hold-ms, 600ms) linear forwards;
+  pointer-events: none;
+}
+@keyframes kb-hold-fill {
+  to { transform: scaleX(1); }
+}
+
 /* ---- Jelly (80–300 ms): the picture squashes and springs back. */
 .kb-jelly [data-circle] {
   animation: kb-jelly 240ms 60ms cubic-bezier(0.3, 1.6, 0.5, 1) both;

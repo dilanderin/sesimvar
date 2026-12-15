@@ -50,6 +50,7 @@ import {
   type CardSize,
   type SpeechRate,
   type TapGuard,
+  type HoldSelect,
   type ThemeChoice,
 } from '../lib/store';
 import { formatDuration, lowerTr, upperFirstTr, voiceLabel } from '../lib/turkish';
@@ -1208,6 +1209,20 @@ function Appearance() {
           ]}
         />
         <span style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>Bir karta dokunduktan sonra bu süre içindeki dokunuşlar yok sayılır. Eli titreyenler için.</span>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <span style={fieldLabel}>Basılı tutunca seç</span>
+        <Segmented<'0' | '300' | '600'>
+          label="Basılı tutunca seç"
+          value={String(settings.holdMs ?? 0) as '0' | '300' | '600'}
+          onChange={(v) => updateSettings({ holdMs: Number(v) as HoldSelect })}
+          options={[
+            { value: '0', label: 'Kapalı' },
+            { value: '300', label: 'Kısa' },
+            { value: '600', label: 'Uzun' },
+          ]}
+        />
+        <span style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>Hızlı, kazara dokunuşlar sayılmaz: parmak kartta kalınca altında bir çizgi dolar, dolunca parmağı kaldırın. Kısa: 0,3 sn, uzun: 0,6 sn.</span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ flex: 1 }}>

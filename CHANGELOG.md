@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-15
+- **Basılı tutunca seç** (Ayarlar → Görünüm, under *Yanlışlıkla dokunma koruması*), for unsteady hands:
+  - When it is on, a quick or accidental touch on a picture card does nothing.
+  - Keep the finger on the card: a coloured line fills under it, and when it is full, lifting the finger chooses the word.
+  - *Kısa* waits 0.3 s, *Uzun* 0.6 s. It is off by default; nothing changes until the family turns it on.
+  - With *Kelime çekimleri* on, holding even longer still opens the word forms.
+- **12 clothes, with pictures, Ahmet's voice and word forms** (Eşyalar, in the *Giyim* group of Ayarlar → Kelime ekle): **Tişört, Pantolon, Şort, Gömlek, Kazak, Elbise, Etek, Çorap, Terlik, Şapka, Eldiven, Atkı**.
+  - Holding a card offers forms such as **çorabı, çoraba, çorapta, çorabım**, so "Çorabımı ver" or "Kazağı giy" come out right.
+  - Typing **kıyafet** or **giysi** in Kelime ekle shows all the clothes.
+
 ## 2026-12-14
 - **12 new places, with pictures, Ahmet's voice and word forms** (Yerler, in Ayarlar → Kelime ekle):
   - At home, in *Evin yerleri*: **Mutfak, Bahçe, Balkon, Salon**.
