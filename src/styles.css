@@ -62,6 +62,12 @@ select:focus-visible {
   transform: translateY(2px);
 }
 
+/* ---- High contrast (Ayarlar): every card gets a solid outline in the text colour. */
+.kb-contrast .kb-card {
+  outline: 3px solid var(--kb-line);
+  outline-offset: -3px;
+}
+
 /* ---- Hold to select (Ayarlar): a bar fills while the finger stays on a card;
    the card counts once it is full. */
 .kb-holding {

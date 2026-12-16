@@ -1251,6 +1251,15 @@ function Appearance() {
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 17, fontWeight: 600 }}>Yüksek kontrast</div>
+          <div style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>
+            Arka plandaki süsler kalkar, her kartın kalın bir çerçevesi olur, soluk yazılar koyulaşır. Az görenler için.
+          </div>
+        </div>
+        <Toggle on={!!settings.contrast} onChange={(contrast) => updateSettings({ contrast })} label="Yüksek kontrast" />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ flex: 1 }}>
           <div style={{ fontSize: 17, fontWeight: 600 }}>Hareket ve animasyon</div>
           <div style={{ fontSize: 13, fontWeight: 500, color: C.muted }}>Kapalıyken sakin mod</div>
         </div>

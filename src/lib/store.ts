@@ -26,6 +26,8 @@ export interface Settings {
   tapGuardMs: TapGuard;
   /** "Basılı tutunca seç": a card counts only when held this many ms (0 = off), for unsteady hands. */
   holdMs: HoldSelect;
+  /** "Yüksek kontrast": plain background and outlined cards. Off by default. */
+  contrast: boolean;
   /** Gönder opens Messages to this person (phone number or iMessage address). Empty: Gönder only speaks. */
   sendTo: { name: string; address: string };
   /** Hold a card to choose a word form (kolum, suya, geliyorum…). Off by default. */
@@ -84,6 +86,7 @@ export function initialState(profile: Profile = activeProfile): AppState {
       speechRate: 'normal',
       tapGuardMs: 0,
       holdMs: 0,
+      contrast: false,
       sendTo: { name: '', address: '' },
       wordForms: false,
       secondPage: true,

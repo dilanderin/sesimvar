@@ -52,6 +52,9 @@ describe('word forms', () => {
     expect(wordForms({ id: 'w-mutfak-1', say: 'Mutfak' })[0]).toBe('mutfağa');
     expect(wordForms({ id: 'w-eczane-1', say: 'Eczane' })[0]).toBe('eczaneye');
     expect(wordForms({ id: 'w-corap-1', say: 'Çorap' })).toEqual(['çorabı', 'çoraba', 'çorapta', 'çorabım']);
+    expect(wordForms({ id: 'w-bin-1', say: 'Bin' })).toEqual(['biniyorum', 'bindim', 'bindi', 'binsin', 'binme']);
+    expect(wordForms({ id: 'w-soyle-1', say: 'Söyle' })[0]).toBe('söylüyorum');
+    expect(wordForms({ id: 'w-in-1', say: 'İn' })[0]).toBe('iniyorum'); // Turkish dotted İ lowercases to i
     expect(wordForms({ id: 'w-tisort-1', say: 'Tişört' })).toContain('tişörtüm');
   });
 

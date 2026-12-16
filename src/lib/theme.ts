@@ -4,6 +4,8 @@ export type Mode = 'day' | 'night';
 
 export interface Theme {
   mode: Mode;
+  /** "Yüksek kontrast" (Ayarlar): plain background, outlined cards, no faded text. */
+  contrast?: boolean;
   bg: string;
   surface: string;
   surfaceInset: string;
@@ -65,6 +67,12 @@ export const NIGHT: Theme = {
   leaf: '#2E8F63',
   leafVein: '#164D3A',
 };
+
+/** The high-contrast version of a theme: grey hints become full text colour
+ *  (the board also drops its background art and outlines the cards). */
+export function highContrast(t: Theme): Theme {
+  return { ...t, contrast: true, muted: t.text, gear: t.text, roundBtnIcon: t.text };
+}
 
 /** All the tints of one category colour, for the current mode. */
 export interface Tones {

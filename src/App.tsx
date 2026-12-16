@@ -5,7 +5,7 @@ import { Stage } from './components/Stage';
 import { setSpeechRate, setVoicePack } from './lib/speech';
 import { setUsageSharing } from './lib/usage';
 import { useAppState, type ThemeChoice } from './lib/store';
-import { DAY, NIGHT, type Theme } from './lib/theme';
+import { DAY, NIGHT, highContrast, type Theme } from './lib/theme';
 
 /** Day from 07:00 to 19:30, night otherwise. */
 export function isDaytime(d = new Date()) {
@@ -27,7 +27,8 @@ function useTheme(choice: ThemeChoice): Theme {
 
 export default function App() {
   const { settings } = useAppState();
-  const theme = useTheme(settings.theme);
+  const baseTheme = useTheme(settings.theme);
+  const theme = settings.contrast ? highContrast(baseTheme) : baseTheme;
   useEffect(() => setSpeechRate(settings.speechRate), [settings.speechRate]);
   useEffect(() => setVoicePack(settings.voicePack ?? null), [settings.voicePack]);
   useEffect(() => setUsageSharing(settings.shareUsage !== false), [settings.shareUsage]);

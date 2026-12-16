@@ -427,9 +427,10 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
   };
 
   const decor = useMemo(() => {
+    if (theme.contrast) return '';
     const art = DECOR[`${theme.mode}${portrait ? 'Portrait' : 'Landscape'}` as keyof typeof DECOR];
     return phone ? fitDecor(art, portrait ? 834 : 1194, portrait ? 1194 : 834, stageW, stageH) : art;
-  }, [theme.mode, portrait, phone, stageW, stageH]);
+  }, [theme.mode, theme.contrast, portrait, phone, stageW, stageH]);
 
   // ------------------------------------------------------------- pieces
   const parrotBlock = phone ? (
@@ -816,7 +817,9 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
     <HoldSelectContext.Provider value={settings.holdMs ?? 0}>
     <main
       aria-label="Sesim Var"
+      className={theme.contrast ? 'kb-contrast' : undefined}
       style={{
+        ['--kb-line' as string]: theme.text,
         position: 'relative',
         width: stageW,
         height: stageH,

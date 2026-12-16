@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-16
+- **Yüksek kontrast** (Ayarlar → Görünüm), for weaker eyesight:
+  - The background art (sun, moon, leaves, flowers) goes away, so the cards stand out on a plain background.
+  - Every card gets a thick outline (dark by day, light at night).
+  - Grey hint text and buttons become full colour.
+  - It is off by default, and works with day and night.
+- **12 more action words, with pictures, Ahmet's voice and forms** (Eylem, in Ayarlar → Kelime ekle): **Öp, Tut, Bırak, Dokun, Çık, Gir, Bin, İn, Uyan, Yat, Söyle, Dinlen**.
+  - Holding a card offers forms such as **biniyorum, bindim, bindi, binsin, binme**, so "Otobüse bindim" or "Dokunma" come out right.
+
 ## 2026-12-15
 - **Basılı tutunca seç** (Ayarlar → Görünüm, under *Yanlışlıkla dokunma koruması*), for unsteady hands:
   - When it is on, a quick or accidental touch on a picture card does nothing.
