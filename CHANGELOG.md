@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-17
+- **Question words**, with pictures and Ahmet's voice (read with a question's rising tone): **Neden, Nasıl, Ne zaman, Hangi, Kaç**. They are in Temel (Ayarlar → Kelime ekle, group *Sorular*; typing **soru** shows them). With Ne, Nerede and Kim already on the board, every everyday question can now be asked.
+- **7 more feelings**, with pictures and Ahmet's voice: **Gergin, Rahatladım, Gururlu, Merak ediyorum, Kafam karıştı, Bıktım, Kıskandım** (Duygu, group *Duygular*).
+- **A lighter download**: all pictures were recompressed without any visible change (about 0.5 MB less to download for offline use).
+
 ## 2026-12-16
 - **Yüksek kontrast** (Ayarlar → Görünüm), for weaker eyesight:
   - The background art (sun, moon, leaves, flowers) goes away, so the cards stand out on a plain background.

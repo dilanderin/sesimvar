@@ -49,13 +49,23 @@ def keyout(src, size=256, tol=26):
     return out.resize((size, size), Image.LANCZOS)
 
 
+def shrink(path):
+    """Recompress losslessly with oxipng (`pip install pyoxipng`), about 10% smaller; skipped if missing."""
+    try:
+        import oxipng
+    except ImportError:
+        return
+    oxipng.optimize(path, level=4, strip=oxipng.StripChunks.safe())
+
+
 def main(map_path):
     os.makedirs(OUT, exist_ok=True)
     rows = [l.split('\t') for l in open(map_path, encoding='utf-8').read().splitlines() if l.strip()]
     for stem, src in rows:
         img = keyout(src.strip())
-        img.quantize(colors=128, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(
-            os.path.join(OUT, f'{stem}.png'), optimize=True)
+        out = os.path.join(OUT, f'{stem}.png')
+        img.quantize(colors=128, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE).save(out, optimize=True)
+        shrink(out)
         print('added', stem)
 
 

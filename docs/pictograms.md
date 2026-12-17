@@ -7,7 +7,8 @@ A seed word uses `pictos/v2/<stem>.png` automatically when that file exists (see
 ## Adding new ones
 
 1. Generate each picture in the Figma file with the style prompt below. Each result's thumbnail is saved locally as a JPG under the session's `tool-results` folder.
-2. List them in a TSV file, one `stem<TAB>path` per line, and run `python3 scripts/add-pictos.py map.tsv`.
+2. List them in a TSV file, one `stem<TAB>path` per line, and run `python3 scripts/add-pictos.py map.tsv`. It also recompresses each picture losslessly when `pyoxipng` is installed (`pip install pyoxipng`).
+   White that the drawing encloses (a gap between an arm and the body, a gear's hole) stays white: `python3 scripts/clear-white.py <stem>` lists those areas, and `python3 scripts/clear-white.py <stem> x,y` makes the one at that point transparent. Leave eyes, teeth and white objects alone.
 3. Add any word that isn't on the board to `LIBRARY` in `src/lib/data.ts`.
 4. Run `npm test` and `npm run build`, then push. Cloudflare Pages deploys `main` automatically.
 
@@ -19,7 +20,7 @@ The recurring character has short brown hair and a blue t-shirt. Body-part pictu
 
 ## Status
 
-All built-in words use the outlined set (121 pictures, plus library pictures: 12 polite words and foods on 2026-11-24, 12 self-care, clothes, home and place words on 2026-11-26, 12 feelings, weather and times of day on 2026-11-27, 12 Turkish foods on 2026-11-29, 12 drinks, snacks and activities on 2026-12-02, 12 transport, people and personal-care words on 2026-12-03, 12 animals and celebrations on 2026-12-04). 12 everyday things and instruments on 2026-12-05, 12 action verbs on 2026-12-08, 6 fruits and 6 dishes on 2026-12-09, 6 body parts and 6 body states on 2026-12-10, 12 things at home on 2026-12-12, 12 places on 2026-12-14, 12 clothes on 2026-12-15 (the scarf's white loop was made transparent by hand), 12 action verbs on 2026-12-16 (the white gap between the faces in Öp was cleared by hand). The 10 colour pictures (Kırmızı, Mavi…) and the numbers Bir–On are drawn by `scripts/make-color-pictos.py` and `scripts/make-number-pictos.py` in the same outlined style. The exceptions are the relatives (Amca, Hala, Teyze, Dayı) and Dilan, which keep "add a photo" cards on purpose. New words follow the steps above.
+All built-in words use the outlined set (121 pictures, plus library pictures: 12 polite words and foods on 2026-11-24, 12 self-care, clothes, home and place words on 2026-11-26, 12 feelings, weather and times of day on 2026-11-27, 12 Turkish foods on 2026-11-29, 12 drinks, snacks and activities on 2026-12-02, 12 transport, people and personal-care words on 2026-12-03, 12 animals and celebrations on 2026-12-04). 12 everyday things and instruments on 2026-12-05, 12 action verbs on 2026-12-08, 6 fruits and 6 dishes on 2026-12-09, 6 body parts and 6 body states on 2026-12-10, 12 things at home on 2026-12-12, 12 places on 2026-12-14, 12 clothes on 2026-12-15 (the scarf's white loop was made transparent by hand), 12 action verbs on 2026-12-16 (the white gap between the faces in Öp was cleared by hand), 5 question words and 7 feelings on 2026-12-17. The 10 colour pictures (Kırmızı, Mavi…) and the numbers Bir–On are drawn by `scripts/make-color-pictos.py` and `scripts/make-number-pictos.py` in the same outlined style. The exceptions are the relatives (Amca, Hala, Teyze, Dayı) and Dilan, which keep "add a photo" cards on purpose. New words follow the steps above.
 
 ## Words from the first version's board
 
