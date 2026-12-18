@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-18
+- **Days of the week**, with Ahmet's voice: **Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar, Hafta sonu** (Temel, group *Günler*; typing **hafta** shows them).
+  - Each picture is a calendar with that day's box coloured in, Monday first, so the place in the week tells the day.
+  - Holding a card offers **cuma günü, cumaya, cumadan**, so "Cumaya kadar" or "Pazar günü parka gidelim" come out right.
+- **Toilet words**: **Çiş** and **Kaka** (Günlük, group *Tuvalet*). Holding a card offers **çişim var, çişim geldi, çiş yaptım** (and the same for kaka).
+- **When ill**: **Kustum, Hapşırdım** (Vücut, group *Sağlık*), and **Mendil, Yara bandı, Termometre, Şurup, Buz, Krem, Diş hekimi, Ambulans** (group *Hasta olunca*; typing **ilaç** shows them), with forms such as **mendili, şurubu, diş hekimine**.
+
 ## 2026-12-17
 - **Question words**, with pictures and Ahmet's voice (read with a question's rising tone): **Neden, Nasıl, Ne zaman, Hangi, Kaç**. They are in Temel (Ayarlar → Kelime ekle, group *Sorular*; typing **soru** shows them). With Ne, Nerede and Kim already on the board, every everyday question can now be asked.
 - **7 more feelings**, with pictures and Ahmet's voice: **Gergin, Rahatladım, Gururlu, Merak ediyorum, Kafam karıştı, Bıktım, Kıskandım** (Duygu, group *Duygular*).
