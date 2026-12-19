@@ -22,6 +22,15 @@ describe('next-word suggestions', () => {
     expect(says(suggestNext(find('Mide'), more, undefined))[0]).toBe('Bulanıyor');
   });
 
+  it('leads on from the ready-made words once the family adds them: Çiş → Tuvalet, Kanıyor → Yara bandı', () => {
+    const add = (label: string, category: 'gunluk' | 'vucut' | 'esyalar' | 'eylem', slot: number) => ({ id: `w-${slot}`, label, say: label, category, slot, hidden: false });
+    const more = [...words, add('Çiş', 'gunluk', 20), add('Kanıyor', 'vucut', 21), add('Yara bandı', 'esyalar', 22), add('Giyin', 'eylem', 23), add('Mont', 'esyalar', 24)];
+    const find = (label: string) => more.find((x) => x.label === label)!;
+    expect(says(suggestNext(find('Çiş'), more, undefined))[0]).toBe('tuvalet');
+    expect(says(suggestNext(find('Kanıyor'), more, undefined))[0]).toBe('Yara bandı');
+    expect(says(suggestNext(find('Giyin'), more, undefined))[0]).toBe('Mont');
+  });
+
   it('learns from sentences said on this device, and that comes first', () => {
     let counts = learnSentence(undefined, ['gunluk-su', 'core-daha']);
     counts = learnSentence(counts, ['gunluk-su', 'core-daha']);

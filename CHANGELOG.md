@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-19
+- **12 more foods**, with pictures, Ahmet's voice and forms (Günlük, in Ayarlar → Kelime ekle):
+  - Breakfast (new group *Kahvaltılık*; typing **kahvaltılık** shows them): **Yoğurt, Bal, Reçel, Tereyağı, Sucuk**.
+  - Meals: **Salata, Pide, Sandviç**. Drink: **Limonata**. Treats: **Baklava, Kurabiye, Patlamış mısır**.
+  - Holding a card offers forms such as **yoğurdu, sucuğa, sandviçte, baklavadan**.
+- **Smarter next-word suggestions** for the newer words, once the family has put them on the board:
+  - after **Çiş** or **Kaka**: tuvalet, yardım, şimdi; after **Kanıyor**: yara bandı; after **Kaşınıyor**: krem; after **Şişti**: buz; after **Kustum**: su, ilaç, doktor; after **Hapşırdım**: mendil;
+  - after **Giyin**: clothes; after **Bin**/**İn**: vehicles; after **Çık**: dışarı, bahçe, park; after **Kahvaltı**: peynir, yumurta, bal, reçel, çay;
+  - after **Ne zaman**, **Hafta sonu** or **Pazar**: park, piknik, gidelim.
+
 ## 2026-12-18
 - **Days of the week**, with Ahmet's voice: **Pazartesi, Salı, Çarşamba, Perşembe, Cuma, Cumartesi, Pazar, Hafta sonu** (Temel, group *Günler*; typing **hafta** shows them).
   - Each picture is a calendar with that day's box coloured in, Monday first, so the place in the week tells the day.
