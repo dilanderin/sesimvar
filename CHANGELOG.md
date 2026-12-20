@@ -1,5 +1,17 @@
 # Changelog
 
+## 2026-12-20
+- **Tarama (scanning with one button)**, in Ayarlar → Görünüm, for someone who can't reach every card but can press one big button or tap anywhere:
+  - A coloured frame steps through the board one row at a time. Touching anywhere on the screen chooses that row; the frame then steps card by card, and a second touch says the card.
+  - A Bluetooth switch or a keyboard works too (Space or Enter).
+  - Buttons that do nothing right now are skipped. When a list such as Son cümleler is open, the frame stays inside it.
+  - If no card is chosen after two rounds, the frame goes back to stepping rows.
+  - The settings gear works as always (hold 2 seconds).
+  - Speed: Yavaş 2.5 s, Orta 1.5 s, Hızlı 1 s. It is off by default, and the board works exactly as before when it is off.
+- **12 describing words**, with pictures and Ahmet's voice (Temel, group *Nasıl bir şey*; typing **sıfat** shows them): **Kötü, Lezzetli, Temiz, Kirli, Boş, Dolu, Hızlı, Yavaş, Sessiz, Gürültülü, Kolay, Zor**.
+  - After **Çok**, the suggestions offer güzel, zor, lezzetli, sıcak…
+  - After **Gürültülü** they offer kapat and istemiyorum; after **Zor**, yardım; after **Kirli**, yıka.
+
 ## 2026-12-19
 - **12 more foods**, with pictures, Ahmet's voice and forms (Günlük, in Ayarlar → Kelime ekle):
   - Breakfast (new group *Kahvaltılık*; typing **kahvaltılık** shows them): **Yoğurt, Bal, Reçel, Tereyağı, Sucuk**.

@@ -26,6 +26,8 @@ export interface Settings {
   tapGuardMs: TapGuard;
   /** "Basılı tutunca seç": a card counts only when held this many ms (0 = off), for unsteady hands. */
   holdMs: HoldSelect;
+  /** "Tarama": switch scanning, a highlight steps every this many ms (0 = off). Off by default. */
+  scanMs: ScanSpeed;
   /** "Yüksek kontrast": plain background and outlined cards. Off by default. */
   contrast: boolean;
   /** Gönder opens Messages to this person (phone number or iMessage address). Empty: Gönder only speaks. */
@@ -44,6 +46,7 @@ export interface Settings {
 export type SpeechRate = 'slow' | 'normal' | 'fast';
 export type TapGuard = 0 | 500 | 1000;
 export type HoldSelect = 0 | 300 | 600;
+export type ScanSpeed = 0 | 1000 | 1500 | 2500;
 
 /** Most recent first; each sentence is a list of word ids. */
 export const HISTORY_LIMIT = 12;
@@ -86,6 +89,7 @@ export function initialState(profile: Profile = activeProfile): AppState {
       speechRate: 'normal',
       tapGuardMs: 0,
       holdMs: 0,
+      scanMs: 0,
       contrast: false,
       sendTo: { name: '', address: '' },
       wordForms: false,

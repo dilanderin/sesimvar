@@ -29,6 +29,7 @@ import { Parrot, ParrotLeaf, type ParrotPose } from './Parrot';
 import { WordPicture } from './WordPicture';
 import { upperFirstTr } from '../lib/turkish';
 import { toStageRect, useStage } from './Stage';
+import { useScanner } from './useScanner';
 
 type Rect = { x: number; y: number; w: number; h: number };
 
@@ -162,6 +163,9 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
   );
   const slots = useMemo(() => pageSlots.flat(), [pageSlots]);
   const gridRef = useRef<HTMLElement>(null);
+  // Switch scanning (Ayarlar → Görünüm → Tarama); off by default.
+  const mainRef = useRef<HTMLElement>(null);
+  useScanner(mainRef, settings.scanMs ?? 0);
   /** Scroll the board to a page (tapping the chosen category again, or a new category). */
   const goToPage = (p: number, smooth: boolean) => {
     const el = gridRef.current;
@@ -816,10 +820,12 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
   return (
     <HoldSelectContext.Provider value={settings.holdMs ?? 0}>
     <main
+      ref={mainRef}
       aria-label="Sesim Var"
       className={theme.contrast ? 'kb-contrast' : undefined}
       style={{
         ['--kb-line' as string]: theme.text,
+        ['--kb-scan-color' as string]: theme.mode === 'day' ? '#E8590C' : '#FFD43B',
         position: 'relative',
         width: stageW,
         height: stageH,

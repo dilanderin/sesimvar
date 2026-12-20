@@ -50,6 +50,11 @@ const AFTER_CATEGORY: Record<string, string[]> = {
 const AFTER_WORD: Record<string, string[]> = {
   ben: ['acıktım', 'susadım', 'yoruldum', 'üşüdüm', 'istiyorum', 'bilmiyorum'],
   acıyor: ['ilaç', 'doktor', 'çok'],
+  çok: ['güzel', 'zor', 'lezzetli', 'sıcak', 'soğuk', 'gürültülü'],
+  gürültülü: ['kapat', 'istemiyorum', 'çok'],
+  zor: ['yardım', 'çok'],
+  kirli: ['yıka', 'temizle'],
+  boş: ['su', 'daha', 'getir'],
   baş: ['acıyor', 'dönüyor'],
   burun: ['akıyor', 'kanıyor', 'acıyor'],
   mide: ['bulanıyor', 'acıyor'],

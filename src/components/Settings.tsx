@@ -51,6 +51,7 @@ import {
   type SpeechRate,
   type TapGuard,
   type HoldSelect,
+  type ScanSpeed,
   type ThemeChoice,
 } from '../lib/store';
 import { formatDuration, lowerTr, upperFirstTr, voiceLabel } from '../lib/turkish';
@@ -1223,6 +1224,23 @@ function Appearance() {
           ]}
         />
         <span style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>Hızlı, kazara dokunuşlar sayılmaz: parmak kartta kalınca altında bir çizgi dolar, dolunca parmağı kaldırın. Kısa: 0,3 sn, uzun: 0,6 sn.</span>
+      </div>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+        <span style={fieldLabel}>Tarama (tek düğmeyle seçme)</span>
+        <Segmented<'0' | '2500' | '1500' | '1000'>
+          label="Tarama"
+          value={String(settings.scanMs ?? 0) as '0' | '2500' | '1500' | '1000'}
+          onChange={(v) => updateSettings({ scanMs: Number(v) as ScanSpeed })}
+          options={[
+            { value: '0', label: 'Kapalı' },
+            { value: '2500', label: 'Yavaş' },
+            { value: '1500', label: 'Orta' },
+            { value: '1000', label: 'Hızlı' },
+          ]}
+        />
+        <span style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>
+          Kartlara uzanmak zor olanlar için: bir çerçeve satır satır, sonra kart kart ilerler. Ekranın herhangi bir yerine dokunmak ya da bağlı bir düğmeye (boşluk ya da Enter) basmak seçer. Ayarlar çarkı her zamanki gibi çalışır.
+        </span>
       </div>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ flex: 1 }}>

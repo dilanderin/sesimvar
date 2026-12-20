@@ -210,3 +210,10 @@ select:focus-visible {
   50% { transform: translateY(3px); }
 }
 .kb-bob { animation: kb-bob 1.6s ease-in-out infinite; }
+
+/* Switch scanning ("Tarama"): the highlighted row or button. */
+.kb-scanning .kb-scan,
+.kb-contrast .kb-scan {
+  outline: 6px solid var(--kb-scan-color, #E8590C) !important;
+  outline-offset: 3px;
+}
