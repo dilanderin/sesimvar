@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-21
+- **Sesli tarama** (Ayarlar → Görünüm, shown when Tarama is on; off by default): as the frame moves to a card, its word is said quietly in Ahmet's voice. Someone who doesn't see well hears where the frame is before choosing. The chosen word is still said out loud as usual, and the quiet voice never talks over it. Other buttons are read by name (Son cümleler, Kişiler…). (On iPad, if the speech speed isn't *Normal*, the quiet voice may play at full volume.)
+- **12 people**, with pictures, Ahmet's voice and forms (Kişiler, in Ayarlar → Kelime ekle):
+  - Family (group *Aile*; typing **aile** shows them): **Abi, Abla, Dede, Nine, Kuzen, Misafir**. Holding a card offers **abim, ablama, dedemi, ninemle, misafirimiz**…
+  - Jobs (group *Meslekler*; typing **meslek** shows them): **Polis, İtfaiyeci, Şoför, Garson, Usta, Postacı**, with forms such as **polise, garsonu, ustaya**.
+  - Families can rename Nine to Babaanne or Anneanne, or put a photo on it.
+
 ## 2026-12-20
 - **Tarama (scanning with one button)**, in Ayarlar → Görünüm, for someone who can't reach every card but can press one big button or tap anywhere:
   - A coloured frame steps through the board one row at a time. Touching anywhere on the screen chooses that row; the frame then steps card by card, and a second touch says the card.

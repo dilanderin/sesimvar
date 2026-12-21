@@ -1242,6 +1242,17 @@ function Appearance() {
           Kartlara uzanmak zor olanlar için: bir çerçeve satır satır, sonra kart kart ilerler. Ekranın herhangi bir yerine dokunmak ya da bağlı bir düğmeye (boşluk ya da Enter) basmak seçer. Ayarlar çarkı her zamanki gibi çalışır.
         </span>
       </div>
+      {!!settings.scanMs && (
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+          <div style={{ flex: 1 }}>
+            <div style={{ fontSize: 17, fontWeight: 600 }}>Sesli tarama</div>
+            <div style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>
+              Çerçeve bir karta gelince kelime alçak sesle söylenir; görmekte zorlananlar seçmeden önce duyar. Seçilen kelime her zamanki gibi yüksek sesle söylenir.
+            </div>
+          </div>
+          <Toggle on={!!settings.scanVoice} onChange={(scanVoice) => updateSettings({ scanVoice })} label="Sesli tarama" />
+        </div>
+      )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ flex: 1 }}>
           <div style={{ fontSize: 17, fontWeight: 600 }}>Kelime çekimleri</div>

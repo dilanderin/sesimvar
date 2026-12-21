@@ -133,6 +133,7 @@ export function WordCard({ word, tones, theme, size, ring, jelly, hiddenPicture,
       type="button"
       className={'kb-card' + (jelly ? ' kb-jelly' : '') + lp.holdClass}
       aria-label={onLongPress ? `${word.label} (basılı tutunca çekimler)` : word.label}
+      data-say={word.say}
       {...lp.handlers}
       onClick={(e) => {
         if (lp.ignore(e)) return;
@@ -226,6 +227,7 @@ export function CoreTile({
       type="button"
       className={'kb-card' + lp.holdClass}
       aria-label={word.label}
+      data-say={word.say}
       {...lp.handlers}
       onClick={(e) => {
         if (lp.ignore(e)) return;
@@ -379,6 +381,7 @@ export function SuggestionChip({
       type="button"
       className={'kb-press-small' + lp.holdClass}
       aria-label={`Öneri: ${word.label}`}
+      data-say={word.say}
       {...lp.handlers}
       onClick={(e) => {
         if (lp.ignore(e)) return;

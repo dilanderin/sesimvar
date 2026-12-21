@@ -28,6 +28,8 @@ export interface Settings {
   holdMs: HoldSelect;
   /** "Tarama": switch scanning, a highlight steps every this many ms (0 = off). Off by default. */
   scanMs: ScanSpeed;
+  /** "Sesli tarama": with scanning on, the highlighted word is said quietly. Off by default. */
+  scanVoice: boolean;
   /** "Yüksek kontrast": plain background and outlined cards. Off by default. */
   contrast: boolean;
   /** Gönder opens Messages to this person (phone number or iMessage address). Empty: Gönder only speaks. */
@@ -90,6 +92,7 @@ export function initialState(profile: Profile = activeProfile): AppState {
       tapGuardMs: 0,
       holdMs: 0,
       scanMs: 0,
+      scanVoice: false,
       contrast: false,
       sendTo: { name: '', address: '' },
       wordForms: false,

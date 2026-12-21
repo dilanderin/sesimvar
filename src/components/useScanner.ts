@@ -1,13 +1,19 @@
-import { useEffect, type RefObject } from 'react';
+import { useEffect, useRef, type RefObject } from 'react';
 import { scanRows, scanSelect, scanStep, type ScanState } from '../lib/scan';
+import { unlockAudio } from '../lib/speech';
 
 /** Switch scanning ("Tarama", Ayarlar → Görünüm), for someone who can press
  *  one big switch but not reach every card. A highlight steps through the
  *  board's buttons row by row; pressing the switch picks the row, then the
  *  button. The switch is a tap anywhere on the board, or Space / Enter from
  *  a Bluetooth switch or keyboard. The settings gear keeps working as usual.
- *  Off (stepMs 0) the board behaves exactly as without this hook. */
-export function useScanner(root: RefObject<HTMLElement | null>, stepMs: number) {
+ *  Off (stepMs 0) the board behaves exactly as without this hook.
+ *  `onLight` is called with the first button each time the highlight moves on
+ *  by itself (for "Sesli tarama"), not right after a choice, so it never talks
+ *  over the word just chosen. */
+export function useScanner(root: RefObject<HTMLElement | null>, stepMs: number, onLight?: (el: HTMLElement) => void) {
+  const lightRef = useRef(onLight);
+  lightRef.current = onLight;
   useEffect(() => {
     const main = root.current;
     if (!stepMs || !main) return;
@@ -58,10 +64,12 @@ export function useScanner(root: RefObject<HTMLElement | null>, stepMs: number) 
       collect();
       state = scanStep(state, rows.map((r) => r.map((_, i) => i)));
       paint();
+      if (lit[0]) lightRef.current?.(lit[0]);
       schedule();
     }
 
     const select = () => {
+      unlockAudio(); // iOS lets sound start only from a touch or key press
       const now = Date.now();
       if (now - lastSelect < 250) return; // a switch that bounces counts once
       lastSelect = now;
@@ -84,6 +92,8 @@ export function useScanner(root: RefObject<HTMLElement | null>, stepMs: number) 
       }
       collect();
       paint();
+      // A row was opened: say its first button (a chosen word speaks for itself).
+      if (!el && lit[0]) lightRef.current?.(lit[0]);
       schedule();
     };
 

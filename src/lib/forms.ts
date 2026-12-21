@@ -127,6 +127,18 @@ const SAY_FORMS: Record<string, string[]> = {
   öğretmen: ['öğretmenim', 'öğretmenime', 'öğretmenimi', 'öğretmenimle'],
   komşu: ['komşumuz', 'komşuya', 'komşuyu', 'komşuyla'],
   bebek: ['bebeği', 'bebeğe', 'bebekle'],
+  abi: ['abim', 'abime', 'abimi', 'abimle'],
+  abla: ['ablam', 'ablama', 'ablamı', 'ablamla'],
+  dede: ['dedem', 'dedeme', 'dedemi', 'dedemle'],
+  nine: ['ninem', 'nineme', 'ninemi', 'ninemle'],
+  kuzen: ['kuzenim', 'kuzenime', 'kuzenimi', 'kuzenimle'],
+  misafir: ['misafirimiz', 'misafirler', 'misafire', 'misafiri'],
+  polis: ['polise', 'polisi', 'polisle'],
+  itfaiyeci: ['itfaiyeye', 'itfaiyeciyi', 'itfaiyeciler'],
+  şoför: ['şoföre', 'şoförü', 'şoförle'],
+  garson: ['garsona', 'garsonu', 'garsonla'],
+  usta: ['ustaya', 'ustayı', 'ustayla'],
+  postacı: ['postacıya', 'postacıyı', 'postacıdan'],
   // Ready-made things, animals, foods and places (2026-12-13): to/at/my…,
   // checked by hand for k→ğ, p→b, t→d (bardağı, kitabı, simidi) and loanwords (marketi, saati).
   // Things: -ı, -a, -da, my

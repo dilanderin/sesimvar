@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, typ
 import { Check, ChevronDown, ChevronUp, History, Settings as SettingsIcon, Star, X } from 'lucide-react';
 import { CATEGORIES, CATEGORY_BY_ID, SLOTS_PER_CATEGORY, type Category, type CategoryId, type Word } from '../lib/data';
 import { DECOR } from '../lib/decor';
-import { preloadClips, saySentence, sayWord, stopSpeaking, unlockAudio } from '../lib/speech';
+import { preloadClips, previewSay, saySentence, sayWord, stopSpeaking, unlockAudio } from '../lib/speech';
 import { formBefore, wordForms } from '../lib/forms';
 import { isValidAddress, openMessages, sentenceText, smsUrl } from '../lib/messages';
 import { clearHistory, rememberSentence, toggleFavorite, useAppState } from '../lib/store';
@@ -165,7 +165,17 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
   const gridRef = useRef<HTMLElement>(null);
   // Switch scanning (Ayarlar → Görünüm → Tarama); off by default.
   const mainRef = useRef<HTMLElement>(null);
-  useScanner(mainRef, settings.scanMs ?? 0);
+  useScanner(
+    mainRef,
+    settings.scanMs ?? 0,
+    settings.scanVoice
+      ? (el) => {
+          // A word's own spoken form; other buttons by their name (Oku, Kişiler, Son kelimeyi sil…).
+          const text = el.dataset.say ?? (el.getAttribute('aria-label') ?? el.textContent ?? '').replace(/\s*\(.*$|,.*$/, '').trim();
+          if (text) void previewSay(text, settings.voiceURI);
+        }
+      : undefined,
+  );
   /** Scroll the board to a page (tapping the chosen category again, or a new category). */
   const goToPage = (p: number, smooth: boolean) => {
     const el = gridRef.current;

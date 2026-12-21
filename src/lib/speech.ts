@@ -79,14 +79,14 @@ export function preloadClips(voicePack: string | null, texts: string[]) {
 }
 
 /** Play a prerecorded clip. False if it could not be played (the caller falls back). */
-async function playClip(url: string, my: number): Promise<boolean> {
+async function playClip(url: string, my: number, volume = 1): Promise<boolean> {
   // Web Audio cannot slow a voice down without changing its pitch, so other
   // speeds use the audio element, which keeps the pitch.
   const c = clipRate === 1 ? audioContext() : null;
-  if (!c) return playUrl(url, my);
+  if (!c) return playUrl(url, my, clipRate, volume);
   const buf = await loadBuffer(url);
   if (my !== token) return false;
-  if (!buf) return playUrl(url, my);
+  if (!buf) return playUrl(url, my, clipRate, volume);
   // Wait until audio is really running, or the first sound of the word is lost.
   if (c.state !== 'running') await c.resume().catch(() => undefined);
   keepAwake(c);
@@ -94,7 +94,12 @@ async function playClip(url: string, my: number): Promise<boolean> {
   return new Promise((resolve) => {
     const node = c.createBufferSource();
     node.buffer = buf;
-    node.connect(c.destination);
+    if (volume < 1) {
+      const gain = c.createGain();
+      gain.gain.value = volume;
+      node.connect(gain);
+      gain.connect(c.destination);
+    } else node.connect(c.destination);
     source = node;
     let done = false;
     const finish = (ok: boolean) => {
@@ -207,6 +212,7 @@ export function pickVoice(voiceURI: string | null): SpeechSynthesisVoice | null 
 
 export function stopSpeaking() {
   token++;
+  previewing = false;
   synth?.cancel();
   if (source) {
     try {
@@ -222,7 +228,7 @@ export function stopSpeaking() {
   }
 }
 
-function speakText(text: string, voiceURI: string | null, my: number): Promise<void> {
+function speakText(text: string, voiceURI: string | null, my: number, volume = 1): Promise<void> {
   return new Promise((resolve) => {
     if (!synth || my !== token) return resolve();
     const u = new SpeechSynthesisUtterance(text);
@@ -230,6 +236,7 @@ function speakText(text: string, voiceURI: string | null, my: number): Promise<v
     if (voice) u.voice = voice;
     u.lang = voice?.lang ?? 'tr-TR';
     u.rate = rate;
+    u.volume = volume;
     let done = false;
     const finish = () => {
       if (done) return;
@@ -250,7 +257,7 @@ async function playRecording(key: string, my: number): Promise<boolean> {
   return playUrl(url, my, 1);
 }
 
-function playUrl(url: string, my: number, speed = clipRate): Promise<boolean> {
+function playUrl(url: string, my: number, speed = clipRate, volume = 1): Promise<boolean> {
   if (my !== token) return Promise.resolve(false);
   const a = sharedAudio();
   return new Promise((resolve) => {
@@ -265,10 +272,32 @@ function playUrl(url: string, my: number, speed = clipRate): Promise<boolean> {
     a.onerror = () => finish(false);
     a.src = url;
     a.playbackRate = speed;
+    a.volume = volume; // iOS ignores this: there a quiet preview plays at full volume
     (a as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
     a.play().catch(() => finish(false));
   });
 }
+
+/** True while a quiet scanning preview (not real speech) is playing. */
+let previewing = false;
+
+/** Say a word quietly, for spoken scanning ("Sesli tarama"): the person hears
+ *  what the highlight is on before choosing it. Never cuts real speech (a
+ *  word or sentence being said); a newer preview replaces an older one. */
+export async function previewSay(text: string, voiceURI: string | null): Promise<void> {
+  const busy = !!source || (!!audio && !audio.paused && !audio.ended) || !!synth?.speaking;
+  if (busy && !previewing) return;
+  stopSpeaking();
+  const my = token;
+  previewing = true;
+  try {
+    const clip = clipUrl(pack, text);
+    if (!(clip && (await playClip(clip, my, PREVIEW_VOLUME)))) await speakText(text, voiceURI, my, PREVIEW_VOLUME);
+  } finally {
+    if (my === token) previewing = false;
+  }
+}
+const PREVIEW_VOLUME = 0.45;
 
 /** Say one word. Resolves when it has finished. */
 export async function sayWord(word: Pick<Word, 'say' | 'recording'>, voiceURI: string | null): Promise<void> {
