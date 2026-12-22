@@ -73,6 +73,8 @@ const AFTER_WORD: Record<string, string[]> = {
   istiyorum: ['şimdi', 'lütfen', 'daha'],
   istemiyorum: ['bitti', 'sonra'],
   // Words from the ready-made pictures (2026-12-19): they lead here once the family adds them.
+  bozuk: ['tamir et', 'yardım', 'baba'],
+  çalışmıyor: ['tamir et', 'yardım', 'değiştir'],
   acıktım: ['yemek', 'ekmek', 'meyve', 'kahvaltı', 'çorba', 'makarna', 'sandviç', 'tost'],
   kahvaltı: ['peynir', 'yumurta', 'simit', 'bal', 'reçel', 'zeytin', 'çay'],
   çiş: ['tuvalet', 'yardım', 'şimdi'],

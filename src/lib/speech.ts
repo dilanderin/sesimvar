@@ -81,8 +81,10 @@ export function preloadClips(voicePack: string | null, texts: string[]) {
 /** Play a prerecorded clip. False if it could not be played (the caller falls back). */
 async function playClip(url: string, my: number, volume = 1): Promise<boolean> {
   // Web Audio cannot slow a voice down without changing its pitch, so other
-  // speeds use the audio element, which keeps the pitch.
-  const c = clipRate === 1 ? audioContext() : null;
+  // speeds use the audio element, which keeps the pitch. A quiet preview
+  // (volume < 1) always uses Web Audio at normal speed: iOS ignores the audio
+  // element's volume, and a preview has to stay quiet.
+  const c = clipRate === 1 || volume < 1 ? audioContext() : null;
   if (!c) return playUrl(url, my, clipRate, volume);
   const buf = await loadBuffer(url);
   if (my !== token) return false;
@@ -272,7 +274,7 @@ function playUrl(url: string, my: number, speed = clipRate, volume = 1): Promise
     a.onerror = () => finish(false);
     a.src = url;
     a.playbackRate = speed;
-    a.volume = volume; // iOS ignores this: there a quiet preview plays at full volume
+    a.volume = volume; // iOS ignores this; quiet previews use Web Audio where it can
     (a as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
     a.play().catch(() => finish(false));
   });
