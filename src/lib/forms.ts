@@ -102,6 +102,7 @@ const SAY_FORMS: Record<string, string[]> = {
   değiştir: ['değiştiriyorum', 'değiştirdim', 'değiştirdi', 'değiştirsin', 'değiştirme'],
   topla: ['topluyorum', 'topladım', 'topladı', 'toplasın', 'toplama'],
   koy: ['koyuyorum', 'koydum', 'koydu', 'koysun', 'koyma'],
+  mola: ['mola verelim', 'molaya', 'molada'],
   'tamir et': ['tamir ediyorum', 'tamir ettim', 'tamir etti', 'tamir etsin', 'tamir etme'],
   tut: ['tutuyorum', 'tuttum', 'tuttu', 'tutsun', 'tutma'],
   bırak: ['bırakıyorum', 'bıraktım', 'bıraktı', 'bıraksın', 'bırakma'],

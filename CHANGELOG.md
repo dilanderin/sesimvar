@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-23
+- **12 words for chatting and for asking for a break**, with pictures and Ahmet's voice (Temel, in Ayarlar → Kelime ekle):
+  - Polite words (group *Nezaket*): **Hoşça kal, Afiyet olsun, Geçmiş olsun**.
+  - Chatting (group *Sohbet*; typing **sohbet** shows them): **Nasılsın** (said as a question), **İyiyim, Aferin, Hadi**.
+  - Breaks and turns (group *Mola ve sıra*; typing **mola** shows them): **Sıra bende, Mola, Yeter, Bir dakika, Rahat bırak**. These let the person say "I need a break" or "enough" without anyone guessing. Holding **Mola** offers **mola verelim, molaya, molada**.
+- **Suggestions**, once the family adds these words: **Nasılsın** after **Merhaba**, **İyiyim** after **Nasılsın**, **istiyorum** after **Mola**, and **dur, istemiyorum, rahat bırak** after **Yeter**.
+
 ## 2026-12-22
 - **12 more action words**, with pictures, Ahmet's voice and forms (Eylem, in Ayarlar → Kelime ekle): **Anlat, Sor, Öğren, Unut, Hazırla, Pişir, Çiz, Kes, Değiştir, Topla, Koy, Tamir et**.
   - Holding a card offers forms such as **anlattım, soruyorum, unutma, topladım, koyma, tamir ettim**.

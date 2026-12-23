@@ -30,6 +30,8 @@ describe('finding pictures by theme name', () => {
     expect(themesFor('sıfat')).toEqual(['Nasıl bir şey']);
     expect(themesFor('aile')).toEqual(['Aile']);
     expect(themesFor('meslek')).toEqual(['Meslekler']);
+    expect(themesFor('mola')).toEqual(['Mola ve sıra']);
+    expect(themesFor('sohbet')).toEqual(['Sohbet']);
     expect(themesFor('tuvalet')).toEqual(['Tuvalet']);
     expect(themesFor('müzik')).toEqual(['Çalgılar']);
     expect(themesFor('ha')).toEqual([]); // too short to guess

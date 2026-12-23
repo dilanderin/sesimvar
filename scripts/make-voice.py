@@ -19,7 +19,7 @@ PACKS = {
 }
 
 # Question words are read with a question's rising tone.
-QUESTIONS = {'ne', 'nerede', 'kim', 'neden', 'nasıl', 'ne zaman', 'hangi', 'kaç'}
+QUESTIONS = {'ne', 'nerede', 'kim', 'neden', 'nasıl', 'ne zaman', 'hangi', 'kaç', 'nasılsın'}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROXY = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
