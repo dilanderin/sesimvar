@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24
+- **"Hepsini ekle" (Add all)** in Ayarlar → Kelime ekle: every group of ready-made pictures (for example *Mola ve sıra* or *Spor ve hobi*) now has a button that puts the whole group on the board in one tap. Each word goes into a free place; no word on the board moves. Pictures already on the board are skipped, and if the board fills up the message says how many were left out. **Geri al** next to the message takes the whole group back off. It works when you type too: typing **mola** or **hobi** shows the group with the same button.
+- **12 sport and hobby words**, with pictures and Ahmet's voice (Eylem, group *Spor ve hobi*; typing **hobi** or **spor** shows them): **Futbol, Basketbol, Maç, Gol, Takım, Spor salonu, Satranç, Yapboz, Fotoğraf çek, Kamp, Balık tut, Konser**.
+  - Holding **Fotoğraf çek** or **Balık tut** offers forms like "fotoğraf çektim" and "balık tuttum".
+  - Suggestions: **oyna, maç** after **Futbol**; **izle, gol** after **Maç**; **aferin** after **Gol**.
+
 ## 2026-12-23
 - **12 words for chatting and for asking for a break**, with pictures and Ahmet's voice (Temel, in Ayarlar → Kelime ekle):
   - Polite words (group *Nezaket*): **Hoşça kal, Afiyet olsun, Geçmiş olsun**.

@@ -183,7 +183,7 @@ const SEEDS: Record<CategoryId | 'core', Seed[]> = {
 
 /** Pictograms redrawn for Sesim Var (outlined style), by file stem. Seed
  *  words use one of these when it exists, otherwise their original picture. */
-export const V2_PICTOS = new Set<string>(['abi', 'abla', 'ac', 'aciktim', 'aciyor', 'aferin', 'afiyet-olsun', 'agiz', 'agla', 'akiyor', 'aksam', 'al', 'alti', 'ambulans', 'anahtar', 'anlat', 'anne', 'ara', 'araba', 'arkadas', 'at', 'ates', 'atki', 'ayak', 'ayakkabi', 'ayran', 'az', 'baba', 'bacak', 'baglama', 'bahce', 'bak', 'bakkal', 'baklava', 'bal', 'balik', 'balkon', 'banyo', 'bardak', 'bas', 'battaniye', 'bayram', 'bebek', 'bekle', 'ben', 'berber', 'bes', 'beyaz', 'biktim', 'bilgisayar', 'bilmiyorum', 'bin', 'bir', 'bir-dakika', 'birak', 'bisiklet', 'biskuvi', 'bitti', 'bogaz', 'borek', 'bos', 'bozuk', 'bugun', 'bul', 'bulaniyor', 'burun', 'buyuk', 'buz', 'calismiyor', 'cami', 'canta', 'carsamba', 'catal', 'cay', 'cik', 'cikolata', 'cilek', 'cips', 'cis', 'ciz', 'cizgi-film', 'cok', 'corap', 'corba', 'cuma', 'cumartesi', 'daha', 'dans', 'davul', 'dede', 'defter', 'degistir', 'deniz', 'dinle', 'dinlen', 'dis', 'dis-fircala', 'dis-hekimi', 'dis-macunu', 'disari', 'diz', 'dizi', 'dogum-gunu', 'doktor', 'dokun', 'dokuz', 'dolu', 'domates', 'dondurma', 'donuyor', 'dort', 'dun', 'dur', 'dus', 'dustu', 'dusun', 'eczane', 'ekmek', 'ekran', 'el', 'el-yika', 'elazig', 'elbise', 'eldiven', 'elma', 'etek', 'eve', 'evet', 'film', 'firin', 'garson', 'gece', 'gecmis-olsun', 'gel', 'geldi', 'gergin', 'getir', 'gidelim', 'gir', 'git', 'gitar', 'gitti', 'giyin', 'gomlek', 'gonder', 'goster', 'goz', 'gozluk', 'gul', 'gunaydin', 'gunesli', 'gurultulu', 'gururlu', 'guzel', 'haberler', 'hadi', 'hafta-sonu', 'hamburger', 'hangi', 'hapsirdim', 'hasta', 'hastalandi', 'hastane', 'havlu', 'havuz', 'hayir', 'hazirla', 'hediye', 'hemsire', 'heyecanli', 'hizli', 'hosca-kal', 'ic', 'iki', 'ilac', 'in', 'inek', 'internet', 'isik', 'istemiyorum', 'istiyorum', 'itfaiyeci', 'iyi', 'iyi-geceler', 'iyiyim', 'izle', 'kac', 'kafam-karisti', 'kahvalti', 'kahve', 'kahverengi', 'kaka', 'kalem', 'kalk', 'kan', 'kaniyor', 'kapat', 'kapi', 'kar', 'kardes', 'karin', 'karpuz', 'kasik', 'kasiniyor', 'kayboldu', 'kazak', 'kebap', 'kedi', 'kek', 'kes', 'kim', 'kirildi', 'kirli', 'kirmizi', 'kisiler', 'kiskandim', 'kitap', 'kizardi', 'kizgin', 'kofte', 'kol', 'kolay', 'komik', 'komsu', 'konus', 'kopek', 'korktum', 'kos', 'kotu', 'koy', 'krem', 'kucuk', 'kulak', 'kulaklik', 'kumanda', 'kurabiye', 'kus', 'kustum', 'kuzen', 'lahmacun', 'lego', 'lezzetli', 'limonata', 'lutfen', 'makarna', 'makas', 'manti', 'market', 'masa', 'mavi', 'mendil', 'merak', 'merhaba', 'meyve', 'meyve-suyu', 'mide', 'minecraft', 'misafir', 'mola', 'mont', 'mor', 'mutfak', 'mutlu', 'muz', 'muzik', 'nasil', 'nasilsin', 'ne', 'ne-zaman', 'neden', 'nerede', 'netflix', 'nine', 'oda', 'ogren', 'ogretmen', 'oksuruk', 'okul', 'oldu', 'omuz', 'on', 'op', 'otobus', 'otur', 'oyna', 'oyun', 'oyun-kolu', 'ozledim', 'ozur-dilerim', 'pantolon', 'para', 'park', 'parmak', 'patates', 'patlamis-misir', 'pazar', 'pazartesi', 'pembe', 'pencere', 'persembe', 'peynir', 'pide', 'pijama', 'piknik', 'pilav', 'pisir', 'piyano', 'pizza', 'polis', 'portakal', 'postaci', 'rahat-birak', 'rahatladim', 'recel', 'resim-yap', 'restoran', 'saat', 'sabah', 'sabun', 'sac-tara', 'sakin', 'salata', 'sali', 'salon', 'sandalye', 'sandvic', 'sapka', 'sari', 'saril', 'sarj-bitti', 'sarj-kablosu', 'sarki', 'sasirdim', 'sekiz', 'semsiye', 'sessiz', 'seviyorum', 'sicak', 'sikildim', 'simdi', 'simit', 'sinema', 'sira-bende', 'sirt', 'sisti', 'siyah', 'sofor', 'soguk', 'sonra', 'sor', 'sort', 'soyle', 'su', 'sucuk', 'surup', 'susadim', 'sut', 'tabak', 'tablet', 'tamam', 'tamir-et', 'tatil', 'tavuk', 'telefon', 'televizyon', 'temiz', 'temizle', 'tereyagi', 'terlik', 'termometre', 'tesekkurler', 'tiras', 'tirnak-kes', 'tisort', 'top', 'topla', 'tost', 'tren', 'turuncu', 'tut', 'tuvalet', 'uc', 'ucak', 'unut', 'usta', 'usudum', 'utandim', 'uyan', 'uyku', 'uyu', 'uyustu', 'uzgun', 'uzum', 'var', 'ver', 'video', 'vurdum', 'yagmur', 'yalniz', 'yap', 'yara-bandi', 'yardim', 'yarin', 'yastik', 'yat', 'yatak', 'yavas', 'yaz', 'ye', 'yedi', 'yemek', 'yesil', 'yeter', 'yika', 'yogurt', 'yok', 'yoruldum', 'youtube', 'yumurta', 'yuruyus', 'yuzme', 'zeytin', 'zipla', 'zor']);
+export const V2_PICTOS = new Set<string>(['abi', 'abla', 'ac', 'aciktim', 'aciyor', 'aferin', 'afiyet-olsun', 'agiz', 'agla', 'akiyor', 'aksam', 'al', 'alti', 'ambulans', 'anahtar', 'anlat', 'anne', 'ara', 'araba', 'arkadas', 'at', 'ates', 'atki', 'ayak', 'ayakkabi', 'ayran', 'az', 'baba', 'bacak', 'baglama', 'bahce', 'bak', 'bakkal', 'baklava', 'bal', 'balik', 'balik-tut', 'balkon', 'banyo', 'bardak', 'bas', 'basketbol', 'battaniye', 'bayram', 'bebek', 'bekle', 'ben', 'berber', 'bes', 'beyaz', 'biktim', 'bilgisayar', 'bilmiyorum', 'bin', 'bir', 'bir-dakika', 'birak', 'bisiklet', 'biskuvi', 'bitti', 'bogaz', 'borek', 'bos', 'bozuk', 'bugun', 'bul', 'bulaniyor', 'burun', 'buyuk', 'buz', 'calismiyor', 'cami', 'canta', 'carsamba', 'catal', 'cay', 'cik', 'cikolata', 'cilek', 'cips', 'cis', 'ciz', 'cizgi-film', 'cok', 'corap', 'corba', 'cuma', 'cumartesi', 'daha', 'dans', 'davul', 'dede', 'defter', 'degistir', 'deniz', 'dinle', 'dinlen', 'dis', 'dis-fircala', 'dis-hekimi', 'dis-macunu', 'disari', 'diz', 'dizi', 'dogum-gunu', 'doktor', 'dokun', 'dokuz', 'dolu', 'domates', 'dondurma', 'donuyor', 'dort', 'dun', 'dur', 'dus', 'dustu', 'dusun', 'eczane', 'ekmek', 'ekran', 'el', 'el-yika', 'elazig', 'elbise', 'eldiven', 'elma', 'etek', 'eve', 'evet', 'film', 'firin', 'fotograf-cek', 'futbol', 'garson', 'gece', 'gecmis-olsun', 'gel', 'geldi', 'gergin', 'getir', 'gidelim', 'gir', 'git', 'gitar', 'gitti', 'giyin', 'gol', 'gomlek', 'gonder', 'goster', 'goz', 'gozluk', 'gul', 'gunaydin', 'gunesli', 'gurultulu', 'gururlu', 'guzel', 'haberler', 'hadi', 'hafta-sonu', 'hamburger', 'hangi', 'hapsirdim', 'hasta', 'hastalandi', 'hastane', 'havlu', 'havuz', 'hayir', 'hazirla', 'hediye', 'hemsire', 'heyecanli', 'hizli', 'hosca-kal', 'ic', 'iki', 'ilac', 'in', 'inek', 'internet', 'isik', 'istemiyorum', 'istiyorum', 'itfaiyeci', 'iyi', 'iyi-geceler', 'iyiyim', 'izle', 'kac', 'kafam-karisti', 'kahvalti', 'kahve', 'kahverengi', 'kaka', 'kalem', 'kalk', 'kamp', 'kan', 'kaniyor', 'kapat', 'kapi', 'kar', 'kardes', 'karin', 'karpuz', 'kasik', 'kasiniyor', 'kayboldu', 'kazak', 'kebap', 'kedi', 'kek', 'kes', 'kim', 'kirildi', 'kirli', 'kirmizi', 'kisiler', 'kiskandim', 'kitap', 'kizardi', 'kizgin', 'kofte', 'kol', 'kolay', 'komik', 'komsu', 'konser', 'konus', 'kopek', 'korktum', 'kos', 'kotu', 'koy', 'krem', 'kucuk', 'kulak', 'kulaklik', 'kumanda', 'kurabiye', 'kus', 'kustum', 'kuzen', 'lahmacun', 'lego', 'lezzetli', 'limonata', 'lutfen', 'mac', 'makarna', 'makas', 'manti', 'market', 'masa', 'mavi', 'mendil', 'merak', 'merhaba', 'meyve', 'meyve-suyu', 'mide', 'minecraft', 'misafir', 'mola', 'mont', 'mor', 'mutfak', 'mutlu', 'muz', 'muzik', 'nasil', 'nasilsin', 'ne', 'ne-zaman', 'neden', 'nerede', 'netflix', 'nine', 'oda', 'ogren', 'ogretmen', 'oksuruk', 'okul', 'oldu', 'omuz', 'on', 'op', 'otobus', 'otur', 'oyna', 'oyun', 'oyun-kolu', 'ozledim', 'ozur-dilerim', 'pantolon', 'para', 'park', 'parmak', 'patates', 'patlamis-misir', 'pazar', 'pazartesi', 'pembe', 'pencere', 'persembe', 'peynir', 'pide', 'pijama', 'piknik', 'pilav', 'pisir', 'piyano', 'pizza', 'polis', 'portakal', 'postaci', 'rahat-birak', 'rahatladim', 'recel', 'resim-yap', 'restoran', 'saat', 'sabah', 'sabun', 'sac-tara', 'sakin', 'salata', 'sali', 'salon', 'sandalye', 'sandvic', 'sapka', 'sari', 'saril', 'sarj-bitti', 'sarj-kablosu', 'sarki', 'sasirdim', 'satranc', 'sekiz', 'semsiye', 'sessiz', 'seviyorum', 'sicak', 'sikildim', 'simdi', 'simit', 'sinema', 'sira-bende', 'sirt', 'sisti', 'siyah', 'sofor', 'soguk', 'sonra', 'sor', 'sort', 'soyle', 'spor-salonu', 'su', 'sucuk', 'surup', 'susadim', 'sut', 'tabak', 'tablet', 'takim', 'tamam', 'tamir-et', 'tatil', 'tavuk', 'telefon', 'televizyon', 'temiz', 'temizle', 'tereyagi', 'terlik', 'termometre', 'tesekkurler', 'tiras', 'tirnak-kes', 'tisort', 'top', 'topla', 'tost', 'tren', 'turuncu', 'tut', 'tuvalet', 'uc', 'ucak', 'unut', 'usta', 'usudum', 'utandim', 'uyan', 'uyku', 'uyu', 'uyustu', 'uzgun', 'uzum', 'var', 'ver', 'video', 'vurdum', 'yagmur', 'yalniz', 'yap', 'yapboz', 'yara-bandi', 'yardim', 'yarin', 'yastik', 'yat', 'yatak', 'yavas', 'yaz', 'ye', 'yedi', 'yemek', 'yesil', 'yeter', 'yika', 'yogurt', 'yok', 'yoruldum', 'youtube', 'yumurta', 'yuruyus', 'yuzme', 'zeytin', 'zipla', 'zor']);
 
 function pictoSrc(file: string): string {
   const stem = file.replace(/\.(png|svg)$/, '');
@@ -220,6 +220,7 @@ export const THEMES: { name: string; stems: string[]; words?: string[] }[] = [
   { name: 'Yapmak', stems: ['ac', 'kapat', 'ic', 'ye', 'giyin', 'yaz', 'bul', 'temizle', 'yika', 'goster', 'tut', 'birak', 'dokun', 'hazirla', 'pisir', 'kes', 'degistir', 'topla', 'koy', 'tamir-et'] },
   { name: 'Konuşma ve his', stems: ['konus', 'soyle', 'dinle', 'dusun', 'gul', 'agla', 'op', 'anlat', 'sor', 'ogren', 'unut'], words: ['konuşmak', 'duymak', 'gülmek', 'ağlamak'] },
   { name: 'Etkinlikler', stems: ['yuruyus', 'resim-yap', 'sarki', 'yuzme', 'dans', 'top', 'ciz'], words: ['etkinlik', 'oyun', 'spor'] },
+  { name: 'Spor ve hobi', stems: ['futbol', 'basketbol', 'mac', 'gol', 'takim', 'spor-salonu', 'satranc', 'yapboz', 'fotograf-cek', 'kamp', 'balik-tut', 'konser'], words: ['spor', 'hobi', 'futbol', 'maç'] },
   { name: 'Vücut', stems: ['goz', 'kulak', 'el', 'bogaz', 'sirt', 'ayak', 'burun', 'agiz', 'diz', 'parmak', 'omuz', 'mide'], words: ['vücut', 'organ'] },
   { name: 'Sağlık', stems: ['hastalandi', 'kan', 'vurdum', 'oksuruk', 'ates', 'iyi', 'kaniyor', 'sisti', 'donuyor', 'akiyor', 'bulaniyor', 'uyustu', 'kustum', 'hapsirdim'], words: ['sağlık', 'hastalık', 'ağrı'] },
   { name: 'Duygular', stems: ['uzgun', 'sikildim', 'seviyorum', 'ozledim', 'guzel', 'korktum', 'kizgin', 'heyecanli', 'utandim', 'sasirdim', 'komik', 'sakin', 'yalniz', 'gergin', 'rahatladim', 'gururlu', 'merak', 'kafam-karisti', 'biktim', 'kiskandim'], words: ['duygu', 'his'] },
@@ -616,6 +617,19 @@ export const LIBRARY: LibraryItem[] = (
     ['Yeter', 'temel', 'yeter'],
     ['Bir dakika', 'temel', 'bir-dakika'],
     ['Rahat bırak', 'temel', 'rahat-birak'],
+    // Sport and hobbies (2026-12-24)
+    ['Futbol', 'eylem', 'futbol'],
+    ['Basketbol', 'eylem', 'basketbol'],
+    ['Maç', 'eylem', 'mac'],
+    ['Gol', 'eylem', 'gol'],
+    ['Takım', 'eylem', 'takim'],
+    ['Spor salonu', 'eylem', 'spor-salonu'],
+    ['Satranç', 'eylem', 'satranc'],
+    ['Yapboz', 'eylem', 'yapboz'],
+    ['Fotoğraf çek', 'eylem', 'fotograf-cek'],
+    ['Kamp', 'eylem', 'kamp'],
+    ['Balık tut', 'eylem', 'balik-tut'],
+    ['Konser', 'eylem', 'konser'],
   ] as [string, CategoryId, string][]
 )
   .filter(([, , stem]) => V2_PICTOS.has(stem))
@@ -677,6 +691,34 @@ export function seedWords(profile: Profile = 'genel'): Word[] {
 
 export function newWordId(label: string): string {
   return `w-${slug(label) || 'kelime'}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
+}
+
+/** "Hepsini ekle": the words for a group of ready-made pictures, each in the
+ *  next free place of the board (never moving a word that is there), in the
+ *  group's order. Pictures already on the board are skipped; when the board
+ *  fills up the rest are left out. */
+export function planAddAll(words: Word[], items: LibraryItem[], category: CategoryId, places: number = SLOTS_PER_CATEGORY): Word[] {
+  const used = new Set(words.filter((w) => w.category === category).map((w) => w.slot));
+  const have = new Set(words.map((w) => w.label));
+  const out: Word[] = [];
+  let slot = 0;
+  for (const item of items) {
+    if (have.has(item.label)) continue;
+    while (slot < places && used.has(slot)) slot++;
+    if (slot >= places) break;
+    used.add(slot);
+    have.add(item.label);
+    out.push({
+      id: newWordId(item.label),
+      label: item.label,
+      say: defaultSay(item.label, category),
+      category,
+      slot,
+      hidden: false,
+      picture: { kind: 'builtin', src: item.src },
+    });
+  }
+  return out;
 }
 
 /** First free place on a category board (the first page, or both pages), or -1 when all are taken. */

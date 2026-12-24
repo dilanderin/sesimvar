@@ -20,7 +20,7 @@ import {
   X,
   RotateCcw,
 } from 'lucide-react';
-import { CATEGORIES, CATEGORY_BY_ID, LIBRARY, THEMES, MAX_SLOTS_PER_CATEGORY, SLOTS_PER_CATEGORY, defaultSay, freeSlot, newWordId, searchLibrary, themesFor, type CategoryId, type LibraryItem, type Picture, type Word } from '../lib/data';
+import { CATEGORIES, CATEGORY_BY_ID, LIBRARY, THEMES, MAX_SLOTS_PER_CATEGORY, SLOTS_PER_CATEGORY, defaultSay, freeSlot, newWordId, planAddAll, searchLibrary, themesFor, type CategoryId, type LibraryItem, type Picture, type Word } from '../lib/data';
 import { BackupError, createBackup, parseBackup, restoreBackup, saveBackupFile, summarize } from '../lib/backup';
 import { mix } from '../lib/color';
 import { isValidAddress, openMessages, smsUrl } from '../lib/messages';
@@ -415,6 +415,8 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
   const [by, setBy] = useState(0);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+  /** The words the last "Hepsini ekle" put on the board, so it can be undone. */
+  const [lastBatch, setLastBatch] = useState<string[] | null>(null);
   const rec = useRecorder();
   const fileRef = useRef<HTMLInputElement>(null);
 
@@ -510,6 +512,7 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
         recording,
       });
       setMessage(`“${cleanLabel}” ${catName} tahtasına eklendi${slot >= SLOTS_PER_CATEGORY ? ' (2. sayfa)' : ''}.`);
+      setLastBatch(null);
       setLabel('');
       setChosen(null);
       setResults([]);
@@ -523,6 +526,46 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
   };
 
   const catTone = CATEGORY_BY_ID[category].color;
+
+  /** "Hepsini ekle": a whole group of ready-made pictures at once, each in a free place. */
+  const addAll = (items: LibraryItem[], theme: string) => {
+    // Each picture goes to its own category's board (they are the same in the category grid).
+    const cats = [...new Set(items.map((i) => i.category))];
+    const batch = cats.flatMap((c) => planAddAll(words, items.filter((i) => i.category === c), c, places));
+    if (!batch.length) return;
+    for (const w of batch) addWord(w);
+    setLabel('');
+    setChosen(null);
+    const left = items.length - batch.length;
+    const onPage2 = batch.filter((w) => w.slot >= SLOTS_PER_CATEGORY).length;
+    const page2 = onPage2 === batch.length ? ' (2. sayfada)' : onPage2 > 0 ? ' (bir kısmı 2. sayfada)' : '';
+    const where = cats.map((c) => CATEGORY_BY_ID[c].name).join(', ');
+    setMessage(
+      `${theme}: ${batch.length} kelime ${where} tahtasına eklendi${page2}.` +
+        (left > 0 ? ` Tahta doldu; ${left} kelime eklenemedi.` : ''),
+    );
+    setLastBatch(batch.map((w) => w.id));
+  };
+  const undoBatch = () => {
+    if (!lastBatch) return;
+    for (const id of lastBatch) removeWord(id);
+    setMessage(`${lastBatch.length} kelime geri alındı.`);
+    setLastBatch(null);
+  };
+  const smallBtn: CSSProperties = {
+    ...btn,
+    minHeight: 44,
+    padding: '0 14px',
+    borderRadius: 14,
+    background: C.soft,
+    fontSize: 14,
+    fontWeight: 700,
+    color: C.text,
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 6,
+    flex: 'none',
+  };
 
   return (
     <Card title="Kelime ekle">
@@ -689,7 +732,15 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
               <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 {groupByTheme(ready).map(([theme, items], _i, groups) => (
                   <div key={theme} style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-                    {groups.length > 1 && <span style={{ fontSize: 13, fontWeight: 700, color: C.muted, padding: '2px 2px 0' }}>{theme}</span>}
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 2px 0' }}>
+                      <span style={{ flex: 1, fontSize: 13, fontWeight: 700, color: C.muted }}>{groups.length > 1 ? theme : ''}</span>
+                      {items.length > 1 && !full && (
+                        <button type="button" style={smallBtn} onClick={() => addAll(items, theme)} aria-label={`${theme}: hepsini ${catName} tahtasına ekle (${items.length})`}>
+                          <Plus size={16} strokeWidth={3} aria-hidden="true" />
+                          Hepsini ekle ({items.length})
+                        </button>
+                      )}
+                    </div>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: 6 }}>
                 {items.map((item) => (
                   <LibraryTile key={item.src} item={item} onPick={() => setLabel(item.label)} />
@@ -709,7 +760,15 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
         if (!items.length) return null;
         return (
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
-            <span style={fieldLabel}>Hazır resimler · {themes.join(', ')}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <span style={{ ...fieldLabel, flex: 1 }}>Hazır resimler · {themes.join(', ')}</span>
+              {items.length > 1 && (
+                <button type="button" style={smallBtn} onClick={() => addAll(items, themes.join(', '))} aria-label={`${themes.join(', ')}: hepsini tahtaya ekle (${items.length})`}>
+                  <Plus size={16} strokeWidth={3} aria-hidden="true" />
+                  Hepsini ekle ({items.length})
+                </button>
+              )}
+            </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(84px, 1fr))', gap: 6 }}>
               {items.map((item) => (
                 <LibraryTile key={item.src} item={item} onPick={() => setLabel(item.label)} />
@@ -728,8 +787,13 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
         </div>
       )}
       {message && (
-        <div role="status" style={{ fontSize: 14, color: C.muted, fontWeight: 600 }}>
-          {message}
+        <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 14, color: C.muted, fontWeight: 600 }}>
+          <span style={{ flex: 1 }}>{message}</span>
+          {lastBatch && (
+            <button type="button" style={smallBtn} onClick={undoBatch}>
+              Geri al
+            </button>
+          )}
         </div>
       )}
       <button
