@@ -1,5 +1,5 @@
 import { useEffect, useRef, type RefObject } from 'react';
-import { scanRows, scanSelect, scanStep, type ScanState } from '../lib/scan';
+import { scanIdle, scanRows, scanSelect, scanStep, type ScanState } from '../lib/scan';
 import { unlockAudio } from '../lib/speech';
 
 /** Switch scanning ("Tarama", Ayarlar → Görünüm), for someone who can press
@@ -10,13 +10,15 @@ import { unlockAudio } from '../lib/speech';
  *  Off (stepMs 0) the board behaves exactly as without this hook.
  *  `onLight` is called with the first button each time the highlight moves on
  *  by itself (for "Sesli tarama"), not right after a choice, so it never talks
- *  over the word just chosen. */
+ *  over the word just chosen.
+ *  After a few quiet rounds it pauses (nothing lit); the next press wakes it. */
 export function useScanner(root: RefObject<HTMLElement | null>, stepMs: number, onLight?: (el: HTMLElement) => void) {
   const lightRef = useRef(onLight);
   lightRef.current = onLight;
   useEffect(() => {
     const main = root.current;
     if (!stepMs || !main) return;
+    const board: HTMLElement = main;
 
     let state: ScanState = { stage: 'rows', row: 0 };
     let rows: HTMLElement[][] = [];
@@ -24,6 +26,8 @@ export function useScanner(root: RefObject<HTMLElement | null>, stepMs: number, 
     let timer: ReturnType<typeof setTimeout> | null = null;
     let ourClick = false;
     let lastSelect = 0;
+    let idle = 0;
+    let paused = false;
 
     const isGear = (el: Element | null) => !!el?.closest('button')?.getAttribute('aria-label')?.startsWith('Ayarlar');
 
@@ -62,7 +66,19 @@ export function useScanner(root: RefObject<HTMLElement | null>, stepMs: number, 
 
     function tick() {
       collect();
-      state = scanStep(state, rows.map((r) => r.map((_, i) => i)));
+      const idx = rows.map((r) => r.map((_, i) => i));
+      state = scanStep(state, idx);
+      const quiet = scanIdle(idle, state, idx);
+      idle = quiet.idle;
+      if (quiet.pause) {
+        // Nobody is pressing: stop flashing until the next press.
+        paused = true;
+        state = { stage: 'rows', row: 0 };
+        for (const el of lit) el.classList.remove('kb-scan');
+        lit = [];
+        board.classList.add('kb-scan-paused');
+        return;
+      }
       paint();
       if (lit[0]) lightRef.current?.(lit[0]);
       schedule();
@@ -73,7 +89,18 @@ export function useScanner(root: RefObject<HTMLElement | null>, stepMs: number, 
       const now = Date.now();
       if (now - lastSelect < 250) return; // a switch that bounces counts once
       lastSelect = now;
+      idle = 0;
       collect();
+      if (paused) {
+        // Waking up only: start again from the first row, choose nothing.
+        paused = false;
+        main.classList.remove('kb-scan-paused');
+        state = { stage: 'rows', row: 0 };
+        paint();
+        if (lit[0]) lightRef.current?.(lit[0]);
+        schedule();
+        return;
+      }
       const { next, choose } = scanSelect(state, rows.map((r) => r.map((_, i) => i)));
       const el = choose === null ? null : rows[state.row]?.[choose];
       state = next;
@@ -125,7 +152,7 @@ export function useScanner(root: RefObject<HTMLElement | null>, stepMs: number, 
       for (const t of blocked) document.removeEventListener(t, onPointer, true);
       window.removeEventListener('keydown', onKey, true);
       for (const el of lit) el.classList.remove('kb-scan');
-      main.classList.remove('kb-scanning');
+      main.classList.remove('kb-scanning', 'kb-scan-paused');
     };
   }, [root, stepMs]);
 }

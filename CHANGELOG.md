@@ -1,5 +1,14 @@
 # Changelog
 
+## 2026-12-25
+- **Scanning rests when nobody presses** (Ayarlar → Görünüm → Tarama): after three full rounds without a press, the frame stops and nothing flashes. The next press only wakes it up from the first row; it does not choose anything by mistake. Choosing works exactly as before.
+- **12 winter and weather words**, with pictures and Ahmet's voice:
+  - Weather (Günlük, group *Hava*; typing **hava** or **kış** shows them): **Bulutlu, Rüzgarlı, Fırtına, Gökkuşağı, Kardan adam**.
+  - Special days (Temel): **Yılbaşı, Havai fişek**.
+  - Clothes (Eşyalar): **Bere, Çizme, Yağmurluk**.
+  - Food and drink (Günlük): **Sıcak çikolata, Kestane**.
+  - Holding them offers forms (yağmurluğu, çizmeye, yılbaşında…). Suggestions: **korktum, eve, gidelim** after **Fırtına**.
+
 ## 2026-12-24
 - **"Hepsini ekle" (Add all)** in Ayarlar → Kelime ekle: every group of ready-made pictures (for example *Mola ve sıra* or *Spor ve hobi*) now has a button that puts the whole group on the board in one tap. Each word goes into a free place; no word on the board moves. Pictures already on the board are skipped, and if the board fills up the message says how many were left out. **Geri al** next to the message takes the whole group back off. It works when you type too: typing **mola** or **hobi** shows the group with the same button.
 - **12 sport and hobby words**, with pictures and Ahmet's voice (Eylem, group *Spor ve hobi*; typing **hobi** or **spor** shows them): **Futbol, Basketbol, Maç, Gol, Takım, Spor salonu, Satranç, Yapboz, Fotoğraf çek, Kamp, Balık tut, Konser**.

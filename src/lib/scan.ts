@@ -48,3 +48,17 @@ export function scanSelect(s: ScanState, rows: number[][]): { next: ScanState; c
   }
   return { next: { stage: 'rows', row: 0 }, choose: row[Math.min(s.item, row.length - 1)] };
 }
+
+/** Full rounds of the rows without a press before scanning pauses by itself,
+ *  so the highlight does not keep flashing when nobody is using the board.
+ *  The next press only wakes it (from the first row); it never chooses. */
+export const SCAN_ROUNDS_BEFORE_PAUSE = 3;
+
+/** Count a step the highlight took by itself; returns the new count and
+ *  whether scanning should now pause. Only row steps count, so a person who
+ *  opened a row is never cut off mid-choice. */
+export function scanIdle(idle: number, s: ScanState, rows: number[][]): { idle: number; pause: boolean } {
+  if (s.stage !== 'rows' || !rows.length) return { idle, pause: false };
+  const next = idle + 1;
+  return { idle: next, pause: next >= rows.length * SCAN_ROUNDS_BEFORE_PAUSE };
+}

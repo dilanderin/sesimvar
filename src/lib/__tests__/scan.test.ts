@@ -34,3 +34,20 @@ describe('switch scanning', () => {
     expect(scanStep({ stage: 'rows', row: 0 }, [])).toEqual({ stage: 'rows', row: 0 });
   });
 });
+
+describe('scanning pauses when nobody presses', () => {
+  it('pauses after three quiet rounds of the rows, never inside an open row', async () => {
+    const { scanIdle, SCAN_ROUNDS_BEFORE_PAUSE } = await import('../scan');
+    const rows = [[0, 1], [2], [3, 4]];
+    let idle = 0;
+    let steps = 0;
+    for (;;) {
+      const r = scanIdle(idle, { stage: 'rows', row: steps % rows.length }, rows);
+      idle = r.idle;
+      steps++;
+      if (r.pause) break;
+    }
+    expect(steps).toBe(rows.length * SCAN_ROUNDS_BEFORE_PAUSE);
+    expect(scanIdle(100, { stage: 'items', row: 0, item: 1, loops: 1 }, rows)).toEqual({ idle: 100, pause: false });
+  });
+});

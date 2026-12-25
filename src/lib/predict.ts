@@ -76,6 +76,8 @@ const AFTER_WORD: Record<string, string[]> = {
   merhaba: ['nasılsın', 'anne', 'baba'],
   nasılsın: ['iyiyim'],
   mola: ['istiyorum', 'lütfen'],
+  fırtına: ['korktum', 'eve', 'gidelim'],
+  'kardan adam': ['kar', 'dışarı', 'gidelim'],
   futbol: ['oyna', 'maç', 'istiyorum'],
   basketbol: ['oyna', 'istiyorum'],
   maç: ['izle', 'gol', 'istiyorum'],

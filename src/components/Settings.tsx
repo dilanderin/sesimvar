@@ -1303,7 +1303,7 @@ function Appearance() {
           ]}
         />
         <span style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>
-          Kartlara uzanmak zor olanlar için: bir çerçeve satır satır, sonra kart kart ilerler. Ekranın herhangi bir yerine dokunmak ya da bağlı bir düğmeye (boşluk ya da Enter) basmak seçer. Ayarlar çarkı her zamanki gibi çalışır.
+          Kartlara uzanmak zor olanlar için: bir çerçeve satır satır, sonra kart kart ilerler. Ekranın herhangi bir yerine dokunmak ya da bağlı bir düğmeye (boşluk ya da Enter) basmak seçer. Kimse basmazsa üç turdan sonra durur; bir sonraki basış yalnızca yeniden başlatır. Ayarlar çarkı her zamanki gibi çalışır.
         </span>
       </div>
       {!!settings.scanMs && (
