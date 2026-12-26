@@ -204,13 +204,23 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
     });
   }, [words]);
 
+  // "Okuduktan sonra yeni cümle": after a read, the sentence stays (faded) and
+  // the next word tap starts a new one. Any other change to it cancels that.
+  const [readDone, setReadDone] = useState(false);
+  const readDoneRef = useRef(false);
+  const markRead = useCallback((on: boolean) => {
+    readDoneRef.current = on;
+    setReadDone(on);
+  }, []);
+
   // ------------------------------------------- next-word suggestions
   const lastChip = chips[chips.length - 1];
   const suggestions = useMemo(() => {
     if (settings.suggestions === false || readingIdx !== null || launching || sent) return [];
     if (lastChip?.pending) return [];
-    return suggestNext(lastChip?.word ?? null, words, learnedNext, 3);
-  }, [settings.suggestions, readingIdx, launching, sent, lastChip, words, learnedNext, phone]);
+    // After a read with "yeni cümle" on, the next tap starts a sentence: suggest first words.
+    return suggestNext(readDone ? null : (lastChip?.word ?? null), words, learnedNext, 3);
+  }, [settings.suggestions, readingIdx, launching, sent, lastChip, readDone, words, learnedNext, phone]);
   // Show only as many suggestions as fit next to the sentence: the sentence
   // itself always stays fully in view (none when there is no room).
   const [fit, setFit] = useState(3);
@@ -250,12 +260,18 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
       stopReading();
       const t = tonesForWord(word);
       const uid = nextUid();
+      const startNew = readDoneRef.current;
+      if (startNew) {
+        markRead(false);
+        setFlights([]);
+      }
+      const base = (cs: ChipState[]) => (startNew ? [] : cs);
 
       if (!motion) {
         // Calm mode: a ring around the card, the word appears at once.
         setRingId(word.id);
         later(500, () => setRingId((r) => (r === word.id ? null : r)));
-        setChips((cs) => [...withGrammar(cs, word), { uid, word, tones: t, pending: false, popping: false, form }]);
+        setChips((cs) => [...withGrammar(base(cs), word), { uid, word, tones: t, pending: false, popping: false, form }]);
         void sayWord(spoken(word, form), settings.voiceURI);
         return;
       }
@@ -270,7 +286,7 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
       showPose('look');
       // Say the word right away; the picture flies to the balloon meanwhile.
       void sayWord(spoken(word, form), settings.voiceURI);
-      setChips((cs) => [...withGrammar(cs, word), { uid, word, tones: t, pending: true, popping: false, form }]);
+      setChips((cs) => [...withGrammar(base(cs), word), { uid, word, tones: t, pending: true, popping: false, form }]);
 
       // 300–600 ms: the picture flies to its place in the balloon.
       later(300, () => {
@@ -281,7 +297,7 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
         setFlights((f) => [...f, { uid, word, from, to, circle, form }]);
       });
     },
-    [later, motion, scale, settings.tapGuardMs, settings.voiceURI, showPose, stopReading, theme.mode, tonesForWord],
+    [later, markRead, motion, scale, settings.tapGuardMs, settings.voiceURI, showPose, stopReading, theme.mode, tonesForWord],
   );
 
   // 600–850 ms: the chip lands with a pop, the parrot hops and says the word.
@@ -327,11 +343,12 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
       (i) => setReadingIdx(i),
     );
     if (!finished) return;
+    if (settings.newAfterRead) markRead(true);
     later(300, () => {
       setReadingIdx(null);
       showPose('idle');
     });
-  }, [later, motion, readingIdx, settings.voiceURI, showPose, stopReading]);
+  }, [later, markRead, motion, readingIdx, settings.newAfterRead, settings.voiceURI, showPose, stopReading]);
 
   // ------------------------------------------------- Son cümleler (history)
   // Starred sentences first (they stay), then the recent ones not starred.
@@ -415,11 +432,13 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
 
   const backspace = () => {
     lastActivity.current = Date.now();
+    markRead(false);
     stopReading();
     setChips((cs) => cs.slice(0, -1));
   };
   const clearAll = () => {
     lastActivity.current = Date.now();
+    markRead(false);
     stopReading();
     setChips([]);
     setFlights([]);
@@ -553,7 +572,7 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
           </span>
         )}
         {chips.length > 0 && (
-          <span role="list" aria-label="Cümle" style={{ display: 'flex', alignItems: 'center', gap: phone ? 8 : 14, flex: 'none' }}>
+          <span role="list" aria-label="Cümle" style={{ display: 'flex', alignItems: 'center', gap: phone ? 8 : 14, flex: 'none', opacity: readDone && readingIdx === null ? 0.55 : 1, transition: motion ? 'opacity 300ms' : undefined }}>
             {chips.map((c, i) => (
               <span role="listitem" key={c.uid} style={{ display: 'flex', flex: 'none' }}>
                 <SentenceChip chip={c} theme={theme} orientation={orientation} reading={readingIdx === i} motion={motion} first={i === 0} compact={phone} />

@@ -1319,6 +1319,15 @@ function Appearance() {
       )}
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         <div style={{ flex: 1 }}>
+          <div style={{ fontSize: 17, fontWeight: 600 }}>Okuduktan sonra yeni cümle</div>
+          <div style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>
+            Oku’ya basınca cümle soluk olarak kalır; bir sonraki kelime yeni bir cümle başlatır. Temizle’ye basmak gerekmez.
+          </div>
+        </div>
+        <Toggle on={!!settings.newAfterRead} onChange={(newAfterRead) => updateSettings({ newAfterRead })} label="Okuduktan sonra yeni cümle" />
+      </div>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+        <div style={{ flex: 1 }}>
           <div style={{ fontSize: 17, fontWeight: 600 }}>Kelime çekimleri</div>
           <div style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>Karta basılı tutunca: kolum, suya, annem, geliyorum, gelme…</div>
         </div>

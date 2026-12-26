@@ -39,6 +39,7 @@ describe('recent sentences and new settings', () => {
     expect(s.settings.holdMs).toBe(0); // hold to select starts off
     expect(s.settings.scanMs).toBe(0); // switch scanning starts off
     expect(s.settings.scanVoice).toBe(false);
+    expect(s.settings.newAfterRead).toBe(false);
     expect(s.settings.contrast).toBe(false); // high contrast starts off
     expect(s.settings.size).toBe('large'); // the family's own choices are kept
     expect(s.settings.theme).toBe('night');

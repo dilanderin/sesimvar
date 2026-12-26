@@ -34,6 +34,9 @@ export interface Settings {
   contrast: boolean;
   /** Gönder opens Messages to this person (phone number or iMessage address). Empty: Gönder only speaks. */
   sendTo: { name: string; address: string };
+  /** "Okuduktan sonra yeni cümle": once a sentence has been read, the next word
+   *  tap starts a new sentence (the read one stays visible until then). Off by default. */
+  newAfterRead: boolean;
   /** Hold a card to choose a word form (kolum, suya, geliyorum…). Off by default. */
   wordForms: boolean;
   /** A second page of 12 places per category, reached by scrolling down (on by default since
@@ -93,6 +96,7 @@ export function initialState(profile: Profile = activeProfile): AppState {
       holdMs: 0,
       scanMs: 0,
       scanVoice: false,
+      newAfterRead: false,
       contrast: false,
       sendTo: { name: '', address: '' },
       wordForms: false,

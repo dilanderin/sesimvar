@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-26
+- **"Okuduktan sonra yeni cümle"** (Ayarlar → Görünüm, off by default): after **Oku**, the sentence stays on screen, faded, so the listener can still see it. The next word starts a new sentence, so there is no need to press the bin button each time. Oku can still be pressed again to repeat it, and deleting a word or clearing works as before. While the sentence is faded, the suggestions show good first words.
+- **3 self-care pictures**, with Ahmet's voice (Eşyalar, group *Kendi bakımım*): **Şampuan, Tarak, Ayna**.
+  - Today's Figma picture credits ran out after these three (they renew on 1 January), so the rest of today's set waits in `docs/pictograms.md`.
+
 ## 2026-12-25
 - **Scanning rests when nobody presses** (Ayarlar → Görünüm → Tarama): after three full rounds without a press, the frame stops and nothing flashes. The next press only wakes it up from the first row; it does not choose anything by mistake. Choosing works exactly as before.
 - **12 winter and weather words**, with pictures and Ahmet's voice:
