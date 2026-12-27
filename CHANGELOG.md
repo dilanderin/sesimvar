@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-27
+- **Word forms for 50 more words**, in Ahmet's voice (with **Kelime çekimleri** on, hold a card):
+  - Feelings say "I am …": **Mutlu → mutluyum**, **Üzgün → üzgünüm**, **Kızgın → kızgınım**, heyecanlıyım, sakinim, yalnızım, gerginim, gururluyum; **Seviyorum → seni seviyorum**, **Özledim → seni özledim**, **Korktum → korkuyorum**, **Sıkıldım → sıkılıyorum**. **Hasta → hastayım**.
+  - Self-care: **dişlerimi fırçaladım, ellerimi yıkadım, saçımı taradım, tırnaklarımı kestim, tıraş oldum, duş aldım**, giyindim.
+  - Activities and places: resim yaptım, şarkı söyledim, dans ettim, yüzdüm, yürüyüşe, gol attım, satranç oynayalım, kampa, konsere, spor salonuna, dışarı çıkalım, müzik dinleyelim, internet yok…
+  - People, weather and special days: arkadaşım, hemşireye, **yağmur yağıyor, kar yağıyor**, ateşim var, **doğum günün kutlu olsun, bayramınız kutlu olsun**, daha büyük, en küçük.
+- No new pictures today: the Figma picture credits renew on 1 January.
+
 ## 2026-12-26
 - **"Okuduktan sonra yeni cümle"** (Ayarlar → Görünüm, off by default): after **Oku**, the sentence stays on screen, faded, so the listener can still see it. The next word starts a new sentence, so there is no need to press the bin button each time. Oku can still be pressed again to repeat it, and deleting a word or clearing works as before. While the sentence is faded, the suggestions show good first words.
 - **3 self-care pictures**, with Ahmet's voice (Eşyalar, group *Kendi bakımım*): **Şampuan, Tarak, Ayna**.
