@@ -710,6 +710,18 @@ export function newWordId(label: string): string {
   return `w-${slug(label) || 'kelime'}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`;
 }
 
+/** "Kelime ara" in Ayarlar → Kelimeler: the board words (any category, not
+ *  the always-visible row) whose label or spoken word contains the query,
+ *  case and Turkish letters as typed (İ/i, I/ı). Ordered by category, then place. */
+export function findWords(words: Word[], query: string): Word[] {
+  const q = lowerTr(query.trim());
+  if (!q) return [];
+  const order = new Map(CATEGORIES.map((c, i) => [c.id as string, i]));
+  return words
+    .filter((w) => w.category !== 'core' && (lowerTr(w.label).includes(q) || lowerTr(w.say).includes(q)))
+    .sort((a, b) => (order.get(a.category) ?? 99) - (order.get(b.category) ?? 99) || a.slot - b.slot);
+}
+
 /** "Hepsini ekle": the words for a group of ready-made pictures, each in the
  *  next free place of the board (never moving a word that is there), in the
  *  group's order. Pictures already on the board are skipped; when the board

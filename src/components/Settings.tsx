@@ -19,8 +19,9 @@ import {
   Upload,
   X,
   RotateCcw,
+  Search,
 } from 'lucide-react';
-import { CATEGORIES, CATEGORY_BY_ID, LIBRARY, THEMES, MAX_SLOTS_PER_CATEGORY, SLOTS_PER_CATEGORY, defaultSay, freeSlot, newWordId, planAddAll, searchLibrary, themesFor, type CategoryId, type LibraryItem, type Picture, type Word } from '../lib/data';
+import { CATEGORIES, CATEGORY_BY_ID, LIBRARY, THEMES, MAX_SLOTS_PER_CATEGORY, SLOTS_PER_CATEGORY, defaultSay, findWords, freeSlot, newWordId, planAddAll, searchLibrary, themesFor, type CategoryId, type LibraryItem, type Picture, type Word } from '../lib/data';
 import { BackupError, createBackup, parseBackup, restoreBackup, saveBackupFile, summarize } from '../lib/backup';
 import { mix } from '../lib/color';
 import { isValidAddress, openMessages, smsUrl } from '../lib/messages';
@@ -837,7 +838,8 @@ function WordRow({
   people: { name: string; proper: boolean }[];
   dragging: boolean;
   over: boolean;
-  onGrip: (e: React.PointerEvent) => void;
+  /** Absent while searching: places are changed within one category's list. */
+  onGrip?: (e: React.PointerEvent) => void;
 }) {
   const [open, setOpen] = useState(false);
   const [by, setBy] = useState(0);
@@ -859,14 +861,18 @@ function WordRow({
   return (
     <div data-row={word.id} style={{ borderBottom: `2px solid ${C.soft}`, background: over ? C.soft : undefined, opacity: dragging ? 0.5 : 1 }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: 12, padding: '5px 4px' }}>
-        <span
-          role="button"
-          aria-label={`${word.label}: sürükleyerek yerini değiştir`}
-          onPointerDown={onGrip}
-          style={{ color: '#C9A898', display: 'flex', touchAction: 'none', cursor: 'grab', padding: '8px 0' }}
-        >
-          <GripVertical size={20} aria-hidden="true" />
-        </span>
+        {onGrip ? (
+          <span
+            role="button"
+            aria-label={`${word.label}: sürükleyerek yerini değiştir`}
+            onPointerDown={onGrip}
+            style={{ color: '#C9A898', display: 'flex', touchAction: 'none', cursor: 'grab', padding: '8px 0' }}
+          >
+            <GripVertical size={20} aria-hidden="true" />
+          </span>
+        ) : (
+          <span style={{ width: 20, flex: 'none' }} aria-hidden="true" />
+        )}
         <span
           style={{
             width: 46,
@@ -956,10 +962,15 @@ function WordRow({
   );
 }
 
-function WordList({ people }: { people: { name: string; proper: boolean }[] }) {
+/** `fixedHeight`: in a column that scrolls (iPad upright) the card gets its
+ *  own height, so the list is not squeezed by the cards below it. */
+function WordList({ people, fixedHeight }: { people: { name: string; proper: boolean }[]; fixedHeight?: number }) {
   const { words, settings } = useAppState();
   const [cat, setCat] = useState<CategoryId>('kisiler');
   const list = useMemo(() => words.filter((w) => w.category === cat).sort((a, b) => a.slot - b.slot), [words, cat]);
+  const [query, setQuery] = useState('');
+  const found = useMemo(() => findWords(words, query), [words, query]);
+  const searching = query.trim().length > 0;
   const [drag, setDrag] = useState<{ id: string; over: string | null } | null>(null);
 
   // Drag a row by its grip onto another row to swap their places.
@@ -984,18 +995,57 @@ function WordList({ people }: { people: { name: string; proper: boolean }[] }) {
   };
 
   return (
-    <Card title="Kelimeler" style={{ flex: 1, minHeight: 0 }}>
+    <Card title="Kelimeler" style={fixedHeight ? { flex: 'none', height: fixedHeight, boxSizing: 'border-box' } : { flex: 1, minHeight: 0 }}>
       <p style={{ margin: 0, fontSize: 15, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>
         Tahta küçük başlar, birlikte büyür. Gizlenen kelimenin yeri boş kalır; diğer kartlar asla kaymaz.
       </p>
-      <div className="kb-noscrollbar" style={{ display: 'flex', gap: 4, overflowX: 'auto', flex: 'none' }}>
-        {CATEGORIES.map((c) => (
-          <CategoryChip key={c.id} id={c.id} on={c.id === cat} small onClick={() => setCat(c.id)} />
-        ))}
+      <div style={{ position: 'relative', flex: 'none' }}>
+        <Search size={18} aria-hidden="true" style={{ position: 'absolute', left: 14, top: '50%', transform: 'translateY(-50%)', color: C.muted }} />
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Kelime ara (tüm kategoriler)"
+          aria-label="Kelime ara"
+          autoComplete="off"
+          style={{
+            width: '100%',
+            height: 44,
+            boxSizing: 'border-box',
+            padding: '0 14px 0 40px',
+            border: `2px solid ${C.line}`,
+            borderRadius: 14,
+            fontFamily: FONT,
+            fontSize: 16,
+            fontWeight: 600,
+            color: C.ink,
+            background: '#FFFFFF',
+            outlineColor: C.orange,
+          }}
+        />
       </div>
+      {!searching && (
+        <div className="kb-noscrollbar" style={{ display: 'flex', gap: 4, overflowX: 'auto', flex: 'none' }}>
+          {CATEGORIES.map((c) => (
+            <CategoryChip key={c.id} id={c.id} on={c.id === cat} small onClick={() => setCat(c.id)} />
+          ))}
+        </div>
+      )}
       <div style={{ flex: 1, minHeight: 0, overflowY: 'auto', margin: '0 -6px', padding: '0 6px' }}>
-        {list.length === 0 && <p style={{ color: C.muted, fontSize: 15 }}>Bu kategoride henüz kelime yok. Soldan ekleyebilirsiniz.</p>}
-        {list.map((w, i) => (
+        {searching && found.length === 0 && (
+          <p style={{ color: C.muted, fontSize: 15 }}>“{query.trim()}” tahtada yok. Soldaki Kelime ekle’den ekleyebilirsiniz.</p>
+        )}
+        {searching &&
+          found.map((w, i) => (
+            <div key={w.id}>
+              {(i === 0 || found[i - 1].category !== w.category) && (
+                <div style={{ padding: '10px 4px 2px', fontSize: 14, fontWeight: 700, color: C.muted }}>{CATEGORY_BY_ID[w.category as CategoryId].name}</div>
+              )}
+              <WordRow word={w} people={people} dragging={false} over={false} />
+            </div>
+          ))}
+        {!searching && list.length === 0 && <p style={{ color: C.muted, fontSize: 15 }}>Bu kategoride henüz kelime yok. Soldan ekleyebilirsiniz.</p>}
+        {!searching && list.map((w, i) => (
           <div key={w.id}>
             {w.slot >= SLOTS_PER_CATEGORY && (i === 0 || list[i - 1].slot < SLOTS_PER_CATEGORY) && (
               <div style={{ padding: '12px 4px 4px', fontSize: 14, fontWeight: 700, color: C.muted }}>
@@ -1941,8 +1991,11 @@ export function Settings({ onClose }: { onClose: () => void }) {
             </>
           )}
         </div>
-        <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0, gap: 18 }}>
-          <WordList people={people} />
+        <div
+          className={portrait ? 'kb-noscrollbar' : undefined}
+          style={{ display: 'flex', flexDirection: 'column', minHeight: 0, gap: 18, ...(portrait ? { overflowY: 'auto', paddingBottom: 12 } : {}) }}
+        >
+          <WordList people={people} fixedHeight={portrait ? 640 : undefined} />
           {portrait && (
             <>
               <Appearance />

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-28
+- **Kelime ara** in Ayarlar → Kelimeler: type part of a word (for example **dok**) to find it in any category. Hide or show it, record a family voice for it, or delete it right there. Words already in the always-visible row are changed in "Hep görünen satır". If the word is not on the board, the list says so and points to Kelime ekle.
+- **Fix: the Kelimeler list works with the iPad upright.** In portrait it had been squeezed down to just its title, so words could only be hidden or recorded with the iPad sideways. It now has its own height, and the cards below it scroll as usual.
+
 ## 2026-12-27
 - **Word forms for 50 more words**, in Ahmet's voice (with **Kelime çekimleri** on, hold a card):
   - Feelings say "I am …": **Mutlu → mutluyum**, **Üzgün → üzgünüm**, **Kızgın → kızgınım**, heyecanlıyım, sakinim, yalnızım, gerginim, gururluyum; **Seviyorum → seni seviyorum**, **Özledim → seni özledim**, **Korktum → korkuyorum**, **Sıkıldım → sıkılıyorum**. **Hasta → hastayım**.
