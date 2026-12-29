@@ -736,7 +736,7 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
                     <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '2px 2px 0' }}>
                       <span style={{ flex: 1, fontSize: 13, fontWeight: 700, color: C.muted }}>{groups.length > 1 ? theme : ''}</span>
                       {items.length > 1 && !full && (
-                        <button type="button" style={smallBtn} onClick={() => addAll(items, theme)} aria-label={`${theme}: hepsini ${catName} tahtasına ekle (${items.length})`}>
+                        <button type="button" style={smallBtn} onClick={() => addAll(items, theme)} aria-label={`Hepsini ekle (${items.length}): ${theme}, ${catName} tahtasına`}>
                           <Plus size={16} strokeWidth={3} aria-hidden="true" />
                           Hepsini ekle ({items.length})
                         </button>
@@ -764,7 +764,7 @@ function AddWord({ people }: { people: { name: string; proper: boolean }[] }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
               <span style={{ ...fieldLabel, flex: 1 }}>Hazır resimler · {themes.join(', ')}</span>
               {items.length > 1 && (
-                <button type="button" style={smallBtn} onClick={() => addAll(items, themes.join(', '))} aria-label={`${themes.join(', ')}: hepsini tahtaya ekle (${items.length})`}>
+                <button type="button" style={smallBtn} onClick={() => addAll(items, themes.join(', '))} aria-label={`Hepsini ekle (${items.length}): ${themes.join(', ')}`}>
                   <Plus size={16} strokeWidth={3} aria-hidden="true" />
                   Hepsini ekle ({items.length})
                 </button>

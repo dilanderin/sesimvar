@@ -765,7 +765,8 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
         <button
           type="button"
           className="kb-press-small"
-          aria-label={`Tekrar söyle: ${text}`}
+          // The name starts with the visible words, so voice control ("tap Oldu yardım") finds it.
+          aria-label={`${upperFirstTr(text)}, tekrar söyle`}
           onClick={() => replay(ws)}
           style={{
             flex: 1,
@@ -789,7 +790,8 @@ export function Board({ theme, onOpenSettings }: { theme: Theme; onOpenSettings:
             const t = tonesForWord(w);
             return (
               <span key={j} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 48, padding: '0 14px 0 6px', borderRadius: 18, background: t.pill, flex: 'none' }}>
-                <span style={{ width: 38, height: 38, borderRadius: '50%', background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+                {j > 0 && ' '}
+                <span aria-hidden="true" style={{ width: 38, height: 38, borderRadius: '50%', background: '#FFFFFF', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
                   <WordPicture picture={w.picture} label={w.label} size={32} color={t.base} />
                 </span>
                 <span style={{ fontSize: 20, fontWeight: 600, color: theme.text, whiteSpace: 'nowrap' }}>{j === 0 ? upperFirstTr(form ?? w.say) : (form ?? w.say)}</span>

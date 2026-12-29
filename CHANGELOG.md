@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29
+- **Accessibility check again** (axe-core) on the board, Son cümleler, the word forms window and Ayarlar, with the iPad sideways and upright, by day and by night: no problems left. Two fixes:
+  - **Son cümleler**: VoiceOver now reads a sentence the way it looks ("Oldu yardım, tekrar söyle"), and Sesli tarama says just the sentence. With iPad voice control you can say the words you see to tap it.
+  - **Hepsini ekle**: the button's spoken name now starts with what it shows ("Hepsini ekle (5): Mola ve sıra…").
+- No new pictures today: the Figma picture credits renew on 1 January.
+
 ## 2026-12-28
 - **Kelime ara** in Ayarlar → Kelimeler: type part of a word (for example **dok**) to find it in any category. Hide or show it, record a family voice for it, or delete it right there. Words already in the always-visible row are changed in "Hep görünen satır". If the word is not on the board, the list says so and points to Kelime ekle.
 - **Fix: the Kelimeler list works with the iPad upright.** In portrait it had been squeezed down to just its title, so words could only be hidden or recorded with the iPad sideways. It now has its own height, and the cards below it scroll as usual.
