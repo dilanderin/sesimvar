@@ -1,5 +1,12 @@
 # Changelog
 
+## 2026-12-30
+- **Forms for the most-used words** (with Kelime çekimleri on, press and hold a card). Every built-in word now has forms except Evet and Hayır:
+  - always-visible row and Temel: istedim / istiyor musun, bitmedi / bitti mi, biraz daha, olmadı / oldu mu, var mı, yardım et, tamam mı, biliyorum, bana / beni / benim, ne oldu, nereye / nereden, kime / kimin, daha sonra…
+  - Günlük, Vücut and Eşyalar: çok acıktım / acıktın mı / aç değilim, susadın mı, yorgunum, üşüyorum, çok acıyor / acımıyor, düştüm, kırdım, bozuldu, şarj et / şarja tak…
+- Questions ("var mı", "acıktın mı", "nereye") are read with a question's rising tone.
+- No new pictures today: the Figma picture credits renew on 1 January.
+
 ## 2026-12-29
 - **Accessibility check again** (axe-core) on the board, Son cümleler, the word forms window and Ayarlar, with the iPad sideways and upright, by day and by night: no problems left. Two fixes:
   - **Son cümleler**: VoiceOver now reads a sentence the way it looks ("Oldu yardım, tekrar söyle"), and Sesli tarama says just the sentence. With iPad voice control you can say the words you see to tap it.

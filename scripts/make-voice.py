@@ -8,7 +8,7 @@ Needs `pip install edge-tts` and ffmpeg. Only missing clips are recorded, so
 adding a word records just that word. Writes public/voice/<pack>/*.mp3 and
 src/lib/voice-clips.json (the list the app checks before using a clip).
 """
-import asyncio, json, os, subprocess, sys, tempfile
+import asyncio, json, os, re, subprocess, sys, tempfile
 
 import edge_tts
 
@@ -19,7 +19,14 @@ PACKS = {
 }
 
 # Question words are read with a question's rising tone.
-QUESTIONS = {'ne', 'nerede', 'kim', 'neden', 'nasıl', 'ne zaman', 'hangi', 'kaç', 'nasılsın'}
+QUESTIONS = {'ne', 'nerede', 'kim', 'neden', 'nasıl', 'ne zaman', 'hangi', 'kaç', 'nasılsın',
+             'nereye', 'nereden', 'kime', 'kimin', 'kimle', 'ne oldu', 'ne yapıyorsun'}
+# ...and so is anything ending in the question word mı/mi/mu/mü ("var mı", "acıktın mı").
+QUESTION_END = re.compile(r'\s(mı|mi|mu|mü)(sın|sin|sun|sün|yım|yim|yum|yüm)?$')
+
+
+def is_question(key):
+    return key in QUESTIONS or bool(QUESTION_END.search(key))
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROXY = os.environ.get('HTTPS_PROXY') or os.environ.get('https_proxy')
@@ -34,7 +41,7 @@ async def record(pack, cfg, item, sem):
             raw = tmp.name
         for attempt in range(4):
             try:
-                text = item['text'] + ('?' if item['key'] in QUESTIONS else '')
+                text = item['text'] + ('?' if is_question(item['key']) else '')
                 await edge_tts.Communicate(text, cfg['voice'], pitch=cfg['pitch'], rate=cfg['rate'], proxy=PROXY).save(raw)
                 break
             except Exception as e:  # network hiccup: retry

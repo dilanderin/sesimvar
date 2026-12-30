@@ -7,6 +7,23 @@ import { lowerTr } from './turkish';
  *  Nouns: my/to/at/from…; body parts: kolum (so "kolum acıyor" works);
  *  people: annem, anneme…; verbs: -iyorum, -dim, -di (geldi, yaptı), -sin, -me (don't). */
 const FORMS: Record<string, string[]> = {
+  // Hep görünen satır and Temel (2026-12-30): the forms people say most.
+  'core-istiyorum': ['istedim', 'istiyor musun'],
+  'core-yok': ['yok mu', 'hiç yok'],
+  'core-bitti': ['bitmedi', 'bitti mi'],
+  'core-daha': ['biraz daha', 'daha fazla'],
+  'temel-oldu': ['olmadı', 'oldu mu'],
+  'temel-var': ['var mı', 'hâlâ var'],
+  'temel-istemiyorum': ['istemedim', 'hiç istemiyorum'],
+  'temel-yardim': ['yardım et', 'yardım edin', 'yardıma ihtiyacım var'],
+  'temel-tamam': ['tamam mı', 'tamam değil'],
+  'temel-bilmiyorum': ['biliyorum', 'bilmiyordum'],
+  'temel-ben': ['bana', 'beni', 'benim', 'bende'],
+  'temel-ne': ['ne oldu', 'ne yapıyorsun'],
+  'temel-nerede': ['nereye', 'nereden'],
+  'temel-kim': ['kime', 'kimin', 'kimle'],
+  'temel-simdi': ['hemen şimdi', 'şimdi değil'],
+  'temel-sonra': ['daha sonra', 'sonra görüşürüz'],
   // Günlük
   'gunluk-su': ['suyu', 'suya', 'suda', 'sudan'],
   'gunluk-yemek': ['yemeği', 'yemeğe', 'yemekte', 'yemekten'],
@@ -15,6 +32,11 @@ const FORMS: Record<string, string[]> = {
   'gunluk-tuvalet': ['tuvalete', 'tuvalette', 'tuvaletten', 'tuvaletim'],
   'gunluk-banyo': ['banyoya', 'banyoda', 'banyodan', 'banyoyu'],
   'gunluk-uyku': ['uykum', 'uykuya', 'uykuda', 'uykumu'],
+  'gunluk-aciktim': ['çok acıktım', 'acıktın mı', 'aç değilim'],
+  'gunluk-susadim': ['çok susadım', 'susadın mı', 'susamadım'],
+  'gunluk-yoruldum': ['yorgunum', 'yoruldun mu', 'yorulmadım'],
+  'gunluk-usudum': ['üşüyorum', 'üşüdün mü', 'üşümedim'],
+  'gunluk-sicak': ['çok sıcak', 'sıcakladım'],
   // Vücut: "my …" first, so "kolum acıyor" is one hold away
   'vucut-kol': ['kolum', 'kollarım', 'koluma', 'kolumda'],
   'vucut-bacak': ['bacağım', 'bacaklarım', 'bacağıma', 'bacağımda'],
@@ -23,6 +45,11 @@ const FORMS: Record<string, string[]> = {
   'vucut-dis': ['dişim', 'dişlerim', 'dişime', 'dişimde'],
   'vucut-ilac': ['ilacım', 'ilacı', 'ilaca', 'ilaçlar'],
   'vucut-hasta': ['hastayım', 'hasta değilim'],
+  'vucut-aciyor': ['çok acıyor', 'acıdı', 'acımıyor'],
+  'vucut-kasiniyor': ['çok kaşınıyor', 'kaşındı'],
+  'vucut-kizardi': ['kızarıyor'],
+  'vucut-dustu': ['düştüm', 'düşme'],
+  'vucut-kirildi': ['kırdım', 'kırılmadı'],
   // Duygu: "I am …"
   'duygu-mutlu': ['mutluyum', 'mutlu değilim'],
   // Kişiler
@@ -62,6 +89,9 @@ const FORMS: Record<string, string[]> = {
   'esyalar-bilgisayar': ['bilgisayarı', 'bilgisayara', 'bilgisayarda', 'bilgisayarım'],
   'esyalar-kulaklik': ['kulaklığı', 'kulaklığa', 'kulaklıkta', 'kulaklığım'],
   'esyalar-kumanda': ['kumandayı', 'kumandaya', 'kumandada', 'kumandam'],
+  'esyalar-calismiyor': ['çalışıyor', 'çalışmadı'],
+  'esyalar-bozuk': ['bozuldu', 'bozuk değil'],
+  'esyalar-sarj-bitti': ['şarj bitiyor', 'şarj et', 'şarja tak'],
   'ekran-youtube': ["YouTube'u", "YouTube'da", "YouTube'dan"],
   'ekran-netflix': ["Netflix'i", "Netflix'te", "Netflix'ten"],
   'ekran-film': ['filmi', 'filme', 'filmde', 'filmler'],

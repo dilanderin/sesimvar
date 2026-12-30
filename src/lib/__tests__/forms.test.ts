@@ -64,6 +64,8 @@ describe('word forms', () => {
     expect(wordForms({ id: 'w-uzgun-1', say: 'üzgün' })[0]).toBe('üzgünüm');
     expect(wordForms({ id: 'w-dis-1', say: 'Diş fırçala' })[1]).toBe('dişlerimi fırçaladım');
     expect(wordForms({ id: 'duygu-mutlu', say: 'mutlu' })[0]).toBe('mutluyum');
+    expect(wordForms({ id: 'temel-ben', say: 'ben' })[0]).toBe('bana');
+    expect(wordForms({ id: 'gunluk-aciktim', say: 'acıktım' })).toContain('acıktın mı');
     expect(wordForms({ id: 'w-topla-1', say: 'Topla' })[0]).toBe('topluyorum');
     expect(wordForms({ id: 'w-soyle-1', say: 'Söyle' })[0]).toBe('söylüyorum');
     expect(wordForms({ id: 'w-in-1', say: 'İn' })[0]).toBe('iniyorum'); // Turkish dotted İ lowercases to i
