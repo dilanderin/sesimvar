@@ -22,6 +22,7 @@ import {
   Search,
 } from 'lucide-react';
 import { CATEGORIES, CATEGORY_BY_ID, LIBRARY, THEMES, MAX_SLOTS_PER_CATEGORY, SLOTS_PER_CATEGORY, defaultSay, findWords, freeSlot, newWordId, planAddAll, searchLibrary, themesFor, type CategoryId, type LibraryItem, type Picture, type Word } from '../lib/data';
+import { mostSaid } from '../lib/predict';
 import { BackupError, createBackup, parseBackup, restoreBackup, saveBackupFile, summarize } from '../lib/backup';
 import { mix } from '../lib/color';
 import { isValidAddress, openMessages, smsUrl } from '../lib/messages';
@@ -1130,6 +1131,47 @@ function CoreRowEditor() {
   );
 }
 
+/** The words said most often, learned on this device: shows the family which
+ *  words matter, and which of them sit on a second page. */
+function MostSaid() {
+  const { words, next, settings } = useAppState();
+  const top = mostSaid(next, words, 12);
+  return (
+    <Card title="Sık söylenenler">
+      {top.length === 0 ? (
+        <div style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>
+          Henüz yok. Oku’ya ya da Gönder’e basılan cümlelerden sayılır.
+        </div>
+      ) : (
+        <>
+          <ol style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+            {top.map(({ word: w, n }) => {
+              const page2 = settings.secondPage && w.category !== 'core' && !settings.core.includes(w.id) && w.slot >= SLOTS_PER_CATEGORY;
+              return (
+                <li
+                  key={w.id}
+                  aria-label={`${w.label}: ${n} kez${page2 ? ', 2. sayfada' : ''}`}
+                  style={{ padding: '6px 10px 6px 6px', borderRadius: 12, background: C.soft, display: 'flex', gap: 6, alignItems: 'center', fontSize: 14, fontWeight: 600, color: C.text }}
+                >
+                  <WordPicture picture={w.picture} label={w.label} size={24} />
+                  {w.label}
+                  <span style={{ fontSize: 12, fontWeight: 600, color: C.muted }}>×{n}</span>
+                  {page2 && (
+                    <span style={{ fontSize: 11, fontWeight: 600, color: C.orange, background: '#FFFFFF', borderRadius: 8, padding: '1px 6px' }}>2. sayfa</span>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          <div style={{ fontSize: 13, fontWeight: 500, color: C.muted, lineHeight: 1.4 }}>
+            Okunan ve gönderilen cümlelerden bu cihazda sayılır. Çok söylenen bir kelimeyi Hep görünen satıra koyabilirsiniz.
+          </div>
+        </>
+      )}
+    </Card>
+  );
+}
+
 /** One word of a sentence being made in Hazır cümleler. */
 type DraftWord = { word: Word; form?: string };
 const keyOf = (d: DraftWord) => (d.form ? `${d.word.id}::${d.form}` : d.word.id);
@@ -1948,6 +1990,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
             )}
             <CoreRowEditor />
             <SavedSentences />
+            <MostSaid />
             <Appearance />
             {portrait && <VoiceAndParrot />}
             <SendSetup />
@@ -1984,7 +2027,8 @@ export function Settings({ onClose }: { onClose: () => void }) {
           {portrait && (
             <>
               <CoreRowEditor />
-            <SavedSentences />
+              <SavedSentences />
+              <MostSaid />
               <SendSetup />
               <Backup />
               <FamilyBoard />
@@ -2007,6 +2051,7 @@ export function Settings({ onClose }: { onClose: () => void }) {
           <div className="kb-noscrollbar" style={{ display: 'flex', flexDirection: 'column', gap: 18, minHeight: 0, overflowY: 'auto', paddingBottom: 12 }}>
             <CoreRowEditor />
             <SavedSentences />
+            <MostSaid />
             <Appearance />
             <VoiceAndParrot />
             <SendSetup />

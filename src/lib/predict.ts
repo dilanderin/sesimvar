@@ -35,6 +35,19 @@ export function learnSentence(counts: NextCounts | undefined, keys: string[]): N
   return next;
 }
 
+/** The words said most often (in sentences read or sent), from the learned
+ *  counts: for the family, in Ayarlar. Hidden and deleted words are left out. */
+export function mostSaid(counts: NextCounts | undefined, words: Word[], max = 12): { word: Word; n: number }[] {
+  const uses = new Map<string, number>();
+  for (const row of Object.values(counts ?? {})) for (const [id, n] of Object.entries(row)) uses.set(id, (uses.get(id) ?? 0) + n);
+  const byId = new Map(words.filter((w) => !w.hidden).map((w) => [w.id, w]));
+  return [...uses.entries()]
+    .filter(([id, n]) => n > 0 && byId.has(id))
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .slice(0, max)
+    .map(([id, n]) => ({ word: byId.get(id)!, n }));
+}
+
 /** What usually follows a word of this kind in a short Turkish sentence (by the spoken word). */
 const AFTER_CATEGORY: Record<string, string[]> = {
   kisiler: ['gel', 'nerede', 'ara', 'git', 'bak'],

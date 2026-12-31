@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-31
+- **Sık söylenenler** in Ayarlar: the 12 words said most often, with how many times (×10), counted from sentences read or sent. Words that are on a second page are marked **2. sayfa**, so the family can see which much-used words are a page away. A word said very often can go into "Hep görünen satır". Everything is counted on this device only and never sent anywhere.
+- No new pictures today: the Figma picture credits renew tomorrow, 1 January.
+
 ## 2026-12-30
 - **Forms for the most-used words** (with Kelime çekimleri on, press and hold a card). Every built-in word now has forms except Evet and Hayır:
   - always-visible row and Temel: istedim / istiyor musun, bitmedi / bitti mi, biraz daha, olmadı / oldu mu, var mı, yardım et, tamam mı, biliyorum, bana / beni / benim, ne oldu, nereye / nereden, kime / kimin, daha sonra…
