@@ -1,5 +1,12 @@
 # Changelog
 
+## 2027-01-01
+- **12 new home pictures** in Kelime ekle, each with its own voice and forms:
+  - Evde: Cüzdan, Şarj aleti, Priz, Koltuk, Dolap, Buzdolabı, Çamaşır makinesi, Çöp
+  - Mutfak: Peçete, Tencere, Bıçak
+  - Kendi bakımım: Tuvalet kağıdı
+- New forms include buzdolabında, çöpe at, prize, şarj aletim and tuvalet kağıdı bitti. The Evde group's "Hepsini ekle" button now adds 20 words.
+
 ## 2026-12-31
 - **Sık söylenenler** in Ayarlar: the 12 words said most often, with how many times (×10), counted from sentences read or sent. Words that are on a second page are marked **2. sayfa**, so the family can see which much-used words are a page away. A word said very often can go into "Hep görünen satır". Everything is counted on this device only and never sent anywhere.
 - No new pictures today: the Figma picture credits renew tomorrow, 1 January.
