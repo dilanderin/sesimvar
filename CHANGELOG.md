@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02
+- **12 new screen words** in Kelime ekle → Ekran, each with its own picture, voice and forms: Sesini aç, Sesini kıs, Durdur, Oynat, Sonraki, Tekrar, Reklam, Altyazı, Dondu, Şifre, Mesaj, Görüntülü ara.
+  - Now Zeki can ask for what he needs while watching or playing: "sesini açar mısın", "reklamı geç", "ekran dondu", "sonraki bölüm", "görüntülü arayalım".
+- The Ekran group's "Hepsini ekle" button fills the Ekran board's second page. Görüntülü ara does not fit there, so add it to another board by hand if you want it.
+
 ## 2027-01-01
 - **12 new home pictures** in Kelime ekle, each with its own voice and forms:
   - Evde: Cüzdan, Şarj aleti, Priz, Koltuk, Dolap, Buzdolabı, Çamaşır makinesi, Çöp

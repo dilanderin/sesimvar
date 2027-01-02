@@ -53,7 +53,7 @@ const AFTER_CATEGORY: Record<string, string[]> = {
   kisiler: ['gel', 'nerede', 'ara', 'git', 'bak'],
   gunluk: ['istiyorum', 'istemiyorum', 'ver', 'getir', 'bitti', 'daha'],
   esyalar: ['istiyorum', 'ver', 'getir', 'çalışmıyor', 'bozuk', 'nerede', 'aç', 'kapat'],
-  ekran: ['istiyorum', 'izle', 'oyna', 'açar mısın', 'bitti', 'çalışmıyor'],
+  ekran: ['istiyorum', 'izle', 'oyna', 'açar mısın', 'bitti', 'çalışmıyor', 'sesini aç', 'durdur'],
   yerler: ['gidelim', 'git', 'istiyorum', 'gel'],
   vucut: ['acıyor', 'kaşınıyor', 'kızardı', 'kırıldı'],
   duygu: ['ben', 'çok', 'şimdi'],

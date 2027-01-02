@@ -20,7 +20,7 @@ PACKS = {
 
 # Question words are read with a question's rising tone.
 QUESTIONS = {'ne', 'nerede', 'kim', 'neden', 'nasıl', 'ne zaman', 'hangi', 'kaç', 'nasılsın',
-             'nereye', 'nereden', 'kime', 'kimin', 'kimle', 'ne oldu', 'ne yapıyorsun'}
+             'nereye', 'nereden', 'kime', 'kimin', 'kimle', 'ne oldu', 'ne yapıyorsun', 'şifre ne'}
 # ...and so is anything ending in the question word mı/mi/mu/mü ("var mı", "acıktın mı").
 QUESTION_END = re.compile(r'\s(mı|mi|mu|mü)(sın|sin|sun|sün|yım|yim|yum|yüm)?$')
 
